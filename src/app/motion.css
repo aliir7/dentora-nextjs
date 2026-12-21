@@ -1,0 +1,193 @@
+.showroom-layer {
+  position: absolute;
+  inset: -7% 0;
+}
+.showroom-text {
+  position: relative;
+  z-index: 1;
+}
+.story-frame {
+  overflow: hidden;
+  border-radius: 24px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.story-frame img {
+  pointer-events: none;
+}
+.story-button[data-seen='true'] .story-ring {
+  border-color: var(--color-border-control);
+}
+.story-dialog :focus-visible,
+.offers-panel :focus-visible,
+.showroom-panel :focus-visible {
+  outline-color: var(--color-accent);
+}
+.cart-submit {
+  min-inline-size: 196px;
+}
+button[data-added='true'] {
+  background: var(--color-success);
+  color: white;
+}
+.quantity-value {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2ch;
+}
+@media (max-width: 767px) {
+  .showroom-layer img {
+    object-position: 23% center;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.55;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.55;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-story {
+  from {
+    opacity: 0.45;
+    translate: var(--origin) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes confirm {
+  0% {
+    scale: 0.76;
+  }
+  65% {
+    scale: 1.1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 380ms var(--ease-standard) backwards;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .hero-copy > a {
+    animation-delay: 130ms;
+  }
+  [data-entered='true'] > :is(.store-section-heading, .offers-intro),
+  .assistant-panel[data-entered='true'] > div,
+  [data-entered='true']
+    :is(.category-grid, .product-grid, .offer-products, .editorial-grid, .brand-row)
+    > * {
+    animation: rise 360ms var(--ease-standard) backwards;
+  }
+  [data-entered='true']
+    :is(.category-grid, .product-grid, .offer-products, .editorial-grid, .brand-row)
+    > :nth-child(2) {
+    animation-delay: 45ms;
+  }
+  [data-entered='true']
+    :is(.category-grid, .product-grid, .offer-products, .editorial-grid, .brand-row)
+    > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  [data-entered='true']
+    :is(.category-grid, .product-grid, .offer-products, .editorial-grid, .brand-row)
+    > :nth-child(n + 4) {
+    animation-delay: 135ms;
+  }
+  .story-overlay {
+    animation: shade 160ms ease-out;
+  }
+  .story-dialog,
+  .menu-popover {
+    animation: settle 200ms var(--ease-standard);
+  }
+  .story-frame [data-direction='1'] {
+    --origin: -12%;
+    animation: slide-story 230ms var(--ease-standard);
+  }
+  .story-frame [data-direction='-1'] {
+    --origin: 12%;
+    animation: slide-story 230ms var(--ease-standard);
+  }
+  .story-progress span,
+  .story-ring {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .cart-count,
+  .quantity-value,
+  button[data-added='true'] svg {
+    animation: confirm 245ms var(--ease-standard);
+  }
+  :is(.store-button, .add-button, .icon-action, .implant-tools button, .story-button) {
+    transition:
+      scale 140ms var(--ease-standard),
+      background-color 0.18s;
+  }
+  :is(.store-button, .add-button, .icon-action, .implant-tools button, .story-button):active {
+    scale: 0.96;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.category-card, .product-card, .guide-card, .assistant-picks a) img {
+      transition: scale 320ms var(--ease-standard);
+    }
+    :is(.category-card, .product-card, .guide-card, .assistant-picks a):hover img {
+      scale: 1.045;
+    }
+    :is(.section-link, .category-label, .store-button:not(.cart-submit)) svg {
+      transition: translate 180ms var(--ease-standard);
+    }
+    :is(.section-link, .category-label, .store-button:not(.cart-submit)):hover svg {
+      translate: -3px 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showroom-layer,
+  .showroom-text,
+  .story-button:hover .story-ring,
+  .category-card:hover {
+    transform: none !important;
+  }
+  .store-hero *,
+  .story-dialog *,
+  .product-card *,
+  .story-button *,
+  .icon-action * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
