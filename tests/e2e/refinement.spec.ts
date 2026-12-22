@@ -31,3 +31,31 @@ test('live results and mock OTP', async ({ page }) => {
     page.getByRole('heading', { name: 'حساب کاربری من' }),
   ).toBeVisible();
 });
+
+test('primary pages stay within the viewport', async ({ page }) => {
+  for (const width of [390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/shop', '/products/turbine', '/assistant', '/login']) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        route + ' at ' + width + 'px',
+      ).toBeTruthy();
+    }
+  }
+});
+
+test('shop favorites and comparison show feedback', async ({ page }) => {
+  await page.goto('/shop');
+  const firstProduct = page.locator('.shop-grid .product-card').first();
+  const favorite = firstProduct.getByRole('button', { name: 'علاقه‌مندی' });
+  const compare = firstProduct.getByRole('button', { name: 'مقایسه محصول' });
+  await favorite.click();
+  await expect(favorite).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('به علاقه‌مندی‌ها اضافه شد')).toBeVisible();
+  await compare.click();
+  await expect(compare).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('به مقایسه اضافه شد')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'مشاهده مقایسه' })).toBeVisible();
+});

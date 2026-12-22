@@ -1,6 +1,7 @@
 import { publicPage } from '@/lib/seo';
 import { PriceFields } from '@/features/storefront/price-fields';
 import Link from 'next/link';
+import Image from 'next/image';
 import { PiMagnifyingGlass, PiX, PiSlidersHorizontal } from 'react-icons/pi';
 import { Header, Footer } from '@/features/storefront/header';
 import { ProductCard } from '@/features/storefront/product-card';
@@ -12,7 +13,6 @@ import {
 } from '@/features/storefront/data';
 
 import { ShopFilterPanel } from '@/features/storefront/shop-filter-panel';
-import { ProductImage } from '@/features/storefront/product-image';
 import { CompareTray } from '@/features/commerce/saved-controls';
 
 export const metadata = publicPage(
@@ -83,11 +83,16 @@ export default async function Shop({
               راهنمای انتخاب محصول <PiSlidersHorizontal />
             </Link>
           </div>
-          <ProductImage
-            index={4}
-            src="/images/category-equipment.webp"
-            alt="تجهیزات مطب"
-          />
+          <div className="product-image shop-hero-image">
+            <Image
+              src="/images/editorial-clinic.webp"
+              alt="یونیت و تجهیزات مطب دندان‌پزشکی"
+              fill
+              loading="eager"
+              sizes="(max-width: 767px) 32vw, 40vw"
+              className="object-cover"
+            />
+          </div>
         </section>
         <nav className="shop-categories" aria-label="دسته‌بندی فروشگاه">
           <Link
