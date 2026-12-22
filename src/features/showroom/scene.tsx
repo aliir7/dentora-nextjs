@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Color, PMREMGenerator, Vector3 } from 'three';
+import { Color, Vector3 } from 'three';
 import type { MotionValue } from 'motion/react';
 import { makeUnit } from './model';
 import { parts } from './config';
@@ -19,13 +18,13 @@ type Props = {
   onFail: () => void;
 };
 const finishes = {
-  enamel: { color: '#e4e6ed', roughness: 0.32, metalness: 0.15 },
-  chrome: { color: '#d8dfe6', roughness: 0.20, metalness: 0.86 },
-  trim: { color: '#192238', roughness: 0.5, metalness: 0.23 },
-  glass: { color: '#0d1b32', roughness: 0.14, metalness: 0.21 },
-  copper: { color: '#f9ba9b', emissive: '#c57652', roughness: 0.38 },
+  enamel: { color: '#e4e6ed', shininess: 68, specular: '#626c81' },
+  chrome: { color: '#d8dfe6', shininess: 80, specular: '#ffffff' },
+  trim: { color: '#192238', shininess: 50, specular: '#626c81' },
+  glass: { color: '#0d1b32', shininess: 86, specular: '#626c81' },
+  copper: { color: '#f9ba9b', emissive: '#c57652', shininess: 34 },
   screen: { color: '#86e9ea', emissive: '#6be1ed' },
-  plinth: { color: '#242d46', roughness: 0.88, metalness: 0.09 },
+  plinth: { color: '#242d46', shininess: 12, specular: '#626c81' },
 };
 const centre = new Vector3(0, 1.88, 0);
 const points = parts.map((part) => new Vector3(...part.point));
@@ -75,7 +74,7 @@ function Studio({
   onFail,
 }: Props) {
   const unit = useMemo(() => makeUnit(), []);
-  const { invalidate, gl, scene } = useThree();
+  const { invalidate, gl } = useThree();
   const current = useRef({
     angle: 0.53,
     zoom: 1,
@@ -85,17 +84,6 @@ function Studio({
   });
   const projected = useMemo(() => new Vector3(), []);
   const target = useMemo(() => new Vector3(), []);
-  useEffect(() => {
-    const room = new RoomEnvironment();
-    const generator = new PMREMGenerator(gl);
-    const reflections = generator.fromScene(room, 0.04);
-    Object.assign(scene, { environment: reflections.texture });
-    room.dispose();
-    generator.dispose();
-    invalidate();
-    return () => { Object.assign(scene, { environment: null }); reflections.dispose(); };
-  }, [gl, scene, invalidate]);
-
   useEffect(() => {
     const canvas = gl.domElement;
     canvas.addEventListener('webglcontextlost', onFail);
@@ -114,7 +102,8 @@ function Studio({
     if (!visible && state.initialized) return;
     const auto = reduced ? 0.53 : 0.53 + (progress.get() - 0.5) * 0.8;
     const a = angle ?? (focus !== null ? parts[focus].angle : auto);
-    const factor = reduced || !state.initialized ? 1 : 1 - Math.exp(-9 * Math.min(0.08, dt));
+    const factor =
+      reduced || !state.initialized ? 1 : 1 - Math.exp(-9 * Math.min(0.08, dt));
     let moving = false;
     const smooth = (value: number, end: number) => {
       if (Math.abs(value - end) < 0.0006 || factor === 1) return end;
@@ -124,11 +113,19 @@ function Studio({
     target.copy(centre);
     if (focus !== null) target.lerp(points[focus], 0.82);
     state.angle = smooth(state.angle, a);
-    state.pitch = smooth(state.pitch, focus === 3 ? 0.48 : focus === 0 ? 0.08 : 0.265);
-    state.zoom = smooth(state.zoom, focus === null ? 1 : focus === 1 ? 1.54 : 1.88);
+    state.pitch = smooth(
+      state.pitch,
+      focus === 3 ? 0.48 : focus === 0 ? 0.08 : 0.265,
+    );
+    state.zoom = smooth(
+      state.zoom,
+      focus === null ? 1 : focus === 1 ? 1.54 : 1.88,
+    );
     for (const axis of ['x', 'y', 'z'] as const)
       state.centre[axis] = smooth(state.centre[axis], target[axis]);
-    camera.position.setFromSphericalCoords(10, Math.PI / 2 - state.pitch, state.angle).add(state.centre);
+    camera.position
+      .setFromSphericalCoords(10, Math.PI / 2 - state.pitch, state.angle)
+      .add(state.centre);
     camera.lookAt(state.centre);
     camera.zoom = Math.min(size.width / 5.46, size.height / 5.32) * state.zoom;
     camera.updateProjectionMatrix();
@@ -139,7 +136,8 @@ function Studio({
       projected.copy(point).project(camera);
       const x = ((projected.x + 1) * size.width) / 2,
         y = ((1 - projected.y) * size.height) / 2;
-      element.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+      element.style.transform =
+        'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
     });
     if (!state.initialized) {
       state.initialized = true;
@@ -152,25 +150,41 @@ function Studio({
       <Floor />
       <hemisphereLight color="#e1edff" groundColor="#625368" intensity={1.23} />
       <directionalLight position={[4, 6, 3]} intensity={2.2} color="#fff4e8" />
-      <directionalLight position={[-3, 2, -3]} intensity={2.2} color="#ffb797" />
-      <directionalLight position={[-4, 3, 2]} intensity={1.18} color="#b4dbff" />
+      <directionalLight
+        position={[-3, 2, -3]}
+        intensity={2.2}
+        color="#ffb797"
+      />
+      <directionalLight
+        position={[-4, 3, 2]}
+        intensity={1.18}
+        color="#b4dbff"
+      />
       {light && (
-        <pointLight position={[-0.68, 3.12, 0.34]} distance={2.4} intensity={3.1} color="#fff0d7" />
+        <pointLight
+          position={[-0.68, 3.12, 0.34]}
+          distance={2.4}
+          intensity={3.1}
+          color="#fff0d7"
+        />
       )}
       {unit.map(({ geometry, finish }) => (
         <mesh key={finish} geometry={geometry}>
           {finish === 'leather' ? (
-            <meshStandardMaterial color={color} roughness={0.48} />
+            <meshPhongMaterial color={color} shininess={24} />
           ) : finish === 'piping' ? (
-            <meshStandardMaterial color={new Color(color).multiplyScalar(1.65)} roughness={0.54} />
+            <meshPhongMaterial
+              color={new Color(color).multiplyScalar(1.65)}
+              shininess={18}
+            />
           ) : finish === 'bulb' ? (
-            <meshStandardMaterial
+            <meshPhongMaterial
               color={light ? '#ffffee' : '#a2afbf'}
               emissive={light ? '#fff5dc' : '#000000'}
               emissiveIntensity={1.7}
             />
           ) : (
-            <meshStandardMaterial {...finishes[finish]} />
+            <meshPhongMaterial {...finishes[finish]} />
           )}
         </mesh>
       ))}
