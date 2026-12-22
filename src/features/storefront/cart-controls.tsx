@@ -2,7 +2,13 @@
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { PiCheck, PiShoppingBag, PiPlus, PiMinus, PiTrash } from 'react-icons/pi';
+import {
+  PiCheck,
+  PiShoppingBag,
+  PiPlus,
+  PiMinus,
+  PiTrash,
+} from 'react-icons/pi';
 import { useCart } from './cart-store';
 import { products } from './data';
 import { ProductImage } from './product-image';
@@ -17,7 +23,9 @@ function useMounted() {
 }
 export function CartLink() {
   const mounted = useMounted();
-  const count = useCart((s) => Object.values(s.quantities).reduce((a, b) => a + b, 0));
+  const count = useCart((s) =>
+    Object.values(s.quantities).reduce((a, b) => a + b, 0),
+  );
   return (
     <Link href="/cart" className="icon-action relative" aria-label="سبد خرید">
       <PiShoppingBag size={25} />
@@ -44,7 +52,9 @@ export function AddButton({
   useEffect(() => () => clearTimeout(timer.current), []);
   function submit() {
     if ((useCart.getState().quantities[id] ?? 0) + amount > 99) {
-      toast('حداکثر ۹۹ عدد از هر محصول می‌توانید اضافه کنید.', { id: 'cart-added' });
+      toast('حداکثر ۹۹ عدد از هر محصول می‌توانید اضافه کنید.', {
+        id: 'cart-added',
+      });
       return;
     }
     add(id, amount);
@@ -56,12 +66,12 @@ export function AddButton({
   return (
     <button
       type="button"
-      className={full ? 'store-button cart-submit' : 'add-button'}
+      className={full ? 'store-button cart-submit product-add' : 'add-button'}
       data-added={added}
       onClick={submit}
       aria-label={full && added ? 'به سبد اضافه شد' : 'افزودن به سبد خرید'}
     >
-      {added ? <PiCheck size={20} /> : <PiPlus size={20} />}
+      {added ? <PiCheck size={20} /> : <PiShoppingBag size={20} />}
       {full && (added ? 'به سبد اضافه شد' : 'افزودن به سبد خرید')}
     </button>
   );
@@ -92,7 +102,11 @@ export function CartContents() {
             key={p.id}
             className="flex flex-wrap items-center gap-4 rounded-2xl bg-paper p-4 border border-line"
           >
-            <ProductImage index={p.image} alt={p.name} className="w-24 rounded-xl" />
+            <ProductImage
+              index={p.image}
+              alt={p.name}
+              className="w-24 rounded-xl"
+            />
             <div className="flex-1 min-w-32">
               <Link href={`/products/${p.id}`} className="font-bold">
                 {p.name}
@@ -111,10 +125,18 @@ export function CartContents() {
               <span className="quantity-value" key={quantities[p.id]}>
                 {quantities[p.id].toLocaleString('fa-IR')}
               </span>
-              <button className="icon-action" aria-label="کاهش تعداد" onClick={() => decrease(p.id)}>
+              <button
+                className="icon-action"
+                aria-label="کاهش تعداد"
+                onClick={() => decrease(p.id)}
+              >
                 <PiMinus />
               </button>
-              <button className="icon-action" aria-label="حذف محصول" onClick={() => remove(p.id)}>
+              <button
+                className="icon-action"
+                aria-label="حذف محصول"
+                onClick={() => remove(p.id)}
+              >
                 <PiTrash />
               </button>
             </div>
@@ -125,7 +147,9 @@ export function CartContents() {
         <h2 className="font-bold text-xl">خلاصه سبد خرید</h2>
         <p className="mt-4">جمع کل</p>
         <p aria-live="polite" className="text-2xl font-black">
-          {formatToman(items.reduce((sum, p) => sum + p.price * quantities[p.id], 0))}
+          {formatToman(
+            items.reduce((sum, p) => sum + p.price * quantities[p.id], 0),
+          )}
         </p>
         <p className="mt-4 text-sm text-subtle">
           این سبد خرید به‌صورت نمایشی در همین مرورگر ذخیره می‌شود.

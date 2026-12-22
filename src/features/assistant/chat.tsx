@@ -13,39 +13,73 @@ import {
 } from 'react-icons/pi';
 import Link from 'next/link';
 import { products, categories } from '../storefront/data';
-import { ProductImage } from '../storefront/product-image';
-import { AddButton } from '../storefront/cart-controls';
 import { formatToman } from '@/lib/format';
-import { answerQuery, compareSelection, type Result, type Context } from './engine';
+import {
+  answerQuery,
+  compareSelection,
+  type Result,
+  type Context,
+} from './engine';
 import { ReviewSummary } from './review-summary';
 import { ProductCompare } from './product-compare';
 
 type Turn = { query: string; result: Result };
 const examples = [
-  { label: 'مواد مصرفی تا ۲ میلیون', query: 'مواد مصرفی تا ۲ میلیون تومان', icon: PiWallet },
-  { label: 'مقایسه دو محصول', query: 'مقایسه توربین و ست آینه', icon: PiScales },
-  { label: 'خلاصه نظرات توربین', query: 'نظرات توربین', icon: PiChatCircleText },
+  {
+    label: 'مواد مصرفی تا ۲ میلیون',
+    query: 'مواد مصرفی تا ۲ میلیون تومان',
+    icon: PiWallet,
+  },
+  {
+    label: 'مقایسه دو محصول',
+    query: 'مقایسه توربین و ست آینه',
+    icon: PiScales,
+  },
+  {
+    label: 'خلاصه نظرات توربین',
+    query: 'نظرات توربین',
+    icon: PiChatCircleText,
+  },
 ];
-export function AssistantChat({ initialQuery }: { initialQuery: string }) {
+export function AssistantChat({
+  initialQuery,
+  embedded = false,
+}: {
+  initialQuery: string;
+  embedded?: boolean;
+}) {
   const [turns, setTurns] = useState<Turn[]>(() =>
-    initialQuery ? [{ query: initialQuery, result: answerQuery(initialQuery) }] : [],
+    initialQuery
+      ? [{ query: initialQuery, result: answerQuery(initialQuery) }]
+      : [],
   );
+  useEffect(() => {
+    if (embedded || initialQuery) return;
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = JSON.parse(
+          sessionStorage.getItem('dentora-chat') ?? '[]',
+        ) as Turn[];
+        if (Array.isArray(saved)) setTurns(saved.slice(-20));
+      } catch {}
+    });
+    return () => cancelAnimationFrame(id);
+  }, [embedded, initialQuery]);
   const [draft, setDraft] = useState('');
   const [selection, setSelection] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const newest = useRef<HTMLDivElement>(null);
+  const thread = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const shouldScroll = useRef(false);
   const context: Context = turns.at(-1)?.result.context ?? {};
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
     if (shouldScroll.current) {
-      newest.current?.scrollIntoView({
-        block: 'start',
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
+      if (thread.current)
+        thread.current.scrollTop = thread.current.scrollHeight;
       shouldScroll.current = false;
     }
   }, [turns, pending]);
@@ -58,7 +92,17 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
     timer.current = setTimeout(
       () => {
         shouldScroll.current = true;
-        setTurns((t) => [...t.slice(-19), { query, result }]);
+        setTurns((t) => {
+          const next = [...t.slice(-19), { query, result }];
+          return next;
+        });
+        if (!embedded)
+          try {
+            sessionStorage.setItem(
+              'dentora-chat',
+              JSON.stringify([...turns.slice(-19), { query, result }]),
+            );
+          } catch {}
         setPending(false);
         setAnnouncement(result.text);
       },
@@ -75,12 +119,20 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
   }
   function toggle(id: string) {
     setSelection((ids) =>
-      ids.includes(id) ? ids.filter((i) => i !== id) : ids.length < 3 ? [...ids, id] : ids,
+      ids.includes(id)
+        ? ids.filter((i) => i !== id)
+        : ids.length < 3
+          ? [...ids, id]
+          : ids,
     );
   }
   function reset() {
     clearTimeout(timer.current);
     setTurns([]);
+    if (!embedded)
+      try {
+        sessionStorage.removeItem('dentora-chat');
+      } catch {}
     setSelection([]);
     setDraft('');
     setPending(false);
@@ -88,7 +140,7 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
     inputRef.current?.focus();
   }
   return (
-    <div className="smart-layout">
+    <div className={embedded ? 'smart-layout embedded-chat' : 'smart-layout'}>
       <section className="smart-chat" aria-label="گفت‌وگو با دستیار">
         <header className="smart-chat-header">
           <div className="smart-icon">
@@ -102,17 +154,29 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
             <PiArrowsClockwise size={18} /> گفت‌وگوی جدید
           </button>
         </header>
-        <div className="smart-thread">
+        <div
+          className="smart-thread"
+          ref={thread}
+          role="log"
+          aria-label="پیام‌های گفتگو"
+        >
           {!turns.length && (
             <div className="smart-welcome">
               <div className="smart-icon large">
                 <PiSparkle size={32} />
               </div>
               <h2>چه تجهیزاتی نیاز دارید؟</h2>
-              <p>نام محصول و بودجه‌تان را بگویید یا نظرهای نمونه را بررسی کنید.</p>
+              <p>
+                نام محصول و بودجه‌تان را بگویید یا نظرهای نمونه را بررسی کنید.
+              </p>
               <div className="smart-starters">
                 {examples.map(({ label, query, icon: Icon }) => (
-                  <button key={query} type="button" disabled={pending} onClick={() => send(query)}>
+                  <button
+                    key={query}
+                    type="button"
+                    disabled={pending}
+                    onClick={() => send(query)}
+                  >
                     <Icon size={20} />
                     {label}
                     <PiArrowLeft size={16} />
@@ -137,50 +201,49 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
                   <p>{turn.result.text}</p>
                 </div>
                 {turn.result.mode === 'recommend' && (
-                  <div className="smart-results">
+                  <ol className="chat-recommendations">
                     {turn.result.ids.map((id) => {
-                      const p = products.find((p) => p.id === id)!;
+                      const p = products.find((p) => p.id === id);
+                      if (!p) return null;
                       return (
-                        <article className="smart-product" key={id}>
-                          <Link href={'/products/' + id} className="smart-product-image">
-                            <ProductImage index={p.image} alt={p.name} className="rounded-xl" />
+                        <li key={id}>
+                          <Link href={'/products/' + id}>
+                            <strong>{p.name}</strong>{' '}
+                            <PiArrowLeft aria-hidden="true" />
                           </Link>
-                          <div className="min-w-0 grow">
-                            <Link href={'/products/' + id} className="font-bold text-primary block">
-                              {p.name}
-                            </Link>
-                            <p className="smart-product-price">{formatToman(p.price)}</p>
-                            <ul className="smart-reasons">
-                              {turn.result.reasons[id]?.map((r) => (
-                                <li key={r}>{r}</li>
-                              ))}
-                            </ul>
-                            <div className="smart-product-actions">
-                              <label>
-                                <input
-                                  type="checkbox"
-                                  checked={selection.includes(id)}
-                                  disabled={!selection.includes(id) && selection.length >= 3}
-                                  onChange={() => toggle(id)}
-                                />{' '}
-                                مقایسه
-                              </label>
-                              <button
-                                type="button"
-                                disabled={pending}
-                                onClick={() => send('نظرات ' + p.name)}
-                              >
-                                خلاصه نظرات
-                              </button>
-                            </div>
+                          <span className="chat-price">
+                            {formatToman(p.price)}
+                          </span>
+                          <p>{turn.result.reasons[id]?.join('؛ ')}</p>
+                          <div className="smart-product-actions">
+                            <label>
+                              <input
+                                type="checkbox"
+                                checked={selection.includes(id)}
+                                disabled={
+                                  !selection.includes(id) &&
+                                  selection.length >= 3
+                                }
+                                onChange={() => toggle(id)}
+                              />{' '}
+                              مقایسه
+                            </label>
+                            <button
+                              type="button"
+                              disabled={pending}
+                              onClick={() => send('نظرات ' + p.name)}
+                            >
+                              خلاصه نظرات
+                            </button>
                           </div>
-                          <AddButton id={id} />
-                        </article>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ol>
                 )}
-                {turn.result.mode === 'compare' && <ProductCompare ids={turn.result.ids} />}
+                {turn.result.mode === 'compare' && (
+                  <ProductCompare ids={turn.result.ids} />
+                )}
                 {turn.result.mode === 'reviews' &&
                   turn.result.ids.map((id) => (
                     <div key={id}>
@@ -205,15 +268,26 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
         <div className="smart-composer">
           {selection.length > 0 && (
             <div className="smart-inline-compare">
-              <span>{selection.length.toLocaleString('fa-IR')} کالا برای مقایسه</span>
+              <span>
+                {selection.length.toLocaleString('fa-IR')} کالا برای مقایسه
+              </span>
               <button
                 type="button"
                 disabled={selection.length < 2 || pending}
-                onClick={() => append('مقایسه کالاهای انتخاب‌شده', compareSelection(selection, context))}
+                onClick={() =>
+                  append(
+                    'مقایسه کالاهای انتخاب‌شده',
+                    compareSelection(selection, context),
+                  )
+                }
               >
                 <PiScales size={18} /> مقایسه انتخابی
               </button>
-              <button type="button" onClick={() => setSelection([])} aria-label="پاک کردن انتخاب مقایسه">
+              <button
+                type="button"
+                onClick={() => setSelection([])}
+                aria-label="پاک کردن انتخاب مقایسه"
+              >
                 <PiX size={18} />
               </button>
             </div>
@@ -240,87 +314,115 @@ export function AssistantChat({ initialQuery }: { initialQuery: string }) {
               <PiPaperPlaneTiltFill size={23} />
             </button>
           </form>
-          <p>داده‌ها و نظرها ساختگی‌اند. پیشنهادها تنها برای انتخاب از کاتالوگ نمونه هستند.</p>
+          <p>
+            داده‌ها و نظرها ساختگی‌اند. پیشنهادها تنها برای انتخاب از کاتالوگ
+            نمونه هستند.
+          </p>
           <span className="sr-only" role="status">
             {announcement}
           </span>
         </div>
       </section>
-      <aside className="smart-sidebar" aria-label="فیلترهای گفتگو و مقایسه">
-        <section className="smart-side-panel">
-          <h2>
-            <PiWallet size={21} /> نیاز و بودجه
-          </h2>
-          <dl className="smart-context">
-            <div>
-              <dt>محصول</dt>
-              <dd>
-                {context.ids?.length
-                  ? context.ids.map((id) => products.find((p) => p.id === id)?.name).join('، ')
-                  : (categories.find((c) => c.id === context.category)?.name ?? 'همه دسته‌ها')}
-              </dd>
-            </div>
-            <div>
-              <dt>سقف قیمت هر کالا</dt>
-              <dd>{context.max !== undefined ? formatToman(context.max) : 'تعیین نشده'}</dd>
-            </div>
-            <div>
-              <dt>برند</dt>
-              <dd>
-                <bdi>{context.brand ?? 'همه برندها'}</bdi>
-              </dd>
-            </div>
-          </dl>
-          <div className="smart-quick-actions">
-            {context.max !== undefined && (
-              <button disabled={pending} onClick={() => send('بدون محدودیت بودجه')}>
-                حذف محدودیت بودجه
+      {!embedded && (
+        <aside className="smart-sidebar" aria-label="فیلترهای گفتگو و مقایسه">
+          <section className="smart-side-panel">
+            <h2>
+              <PiWallet size={21} /> نیاز و بودجه
+            </h2>
+            <dl className="smart-context">
+              <div>
+                <dt>محصول</dt>
+                <dd>
+                  {context.ids?.length
+                    ? context.ids
+                        .map((id) => products.find((p) => p.id === id)?.name)
+                        .join('، ')
+                    : (categories.find((c) => c.id === context.category)
+                        ?.name ?? 'همه دسته‌ها')}
+                </dd>
+              </div>
+              <div>
+                <dt>سقف قیمت هر کالا</dt>
+                <dd>
+                  {context.max !== undefined
+                    ? formatToman(context.max)
+                    : 'تعیین نشده'}
+                </dd>
+              </div>
+              <div>
+                <dt>برند</dt>
+                <dd>
+                  <bdi>{context.brand ?? 'همه برندها'}</bdi>
+                </dd>
+              </div>
+            </dl>
+            <div className="smart-quick-actions">
+              {context.max !== undefined && (
+                <button
+                  disabled={pending}
+                  onClick={() => send('بدون محدودیت بودجه')}
+                >
+                  حذف محدودیت بودجه
+                </button>
+              )}
+              {context.brand && (
+                <button disabled={pending} onClick={() => send('همه برندها')}>
+                  حذف فیلتر برند
+                </button>
+              )}
+              <button disabled={pending} onClick={() => send('ارزان‌ترین')}>
+                ارزان‌ترین گزینه‌ها
               </button>
+            </div>
+          </section>
+          <section className="smart-side-panel">
+            <h2>
+              <PiScales size={22} /> مقایسه انتخابی{' '}
+              <span className="smart-count">
+                {selection.length.toLocaleString('fa-IR')}/۳
+              </span>
+            </h2>
+            {selection.length === 0 ? (
+              <p className="text-sm text-subtle">
+                دو یا سه کالا از پیشنهادها انتخاب کنید.
+              </p>
+            ) : (
+              <ul className="smart-selection">
+                {selection.map((id) => (
+                  <li key={id}>
+                    <span>{products.find((p) => p.id === id)?.name}</span>
+                    <button
+                      aria-label={
+                        'حذف ' +
+                        products.find((p) => p.id === id)?.name +
+                        ' از مقایسه'
+                      }
+                      onClick={() => toggle(id)}
+                    >
+                      <PiX size={18} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
-            {context.brand && (
-              <button disabled={pending} onClick={() => send('همه برندها')}>
-                حذف فیلتر برند
-              </button>
-            )}
-            <button disabled={pending} onClick={() => send('ارزان‌ترین')}>
-              ارزان‌ترین گزینه‌ها
+            <button
+              className="store-button w-full!"
+              disabled={selection.length < 2 || pending}
+              onClick={() =>
+                append(
+                  'مقایسه کالاهای انتخاب‌شده',
+                  compareSelection(selection, context),
+                )
+              }
+            >
+              مقایسه محصولات <PiArrowLeft />
             </button>
-          </div>
-        </section>
-        <section className="smart-side-panel">
-          <h2>
-            <PiScales size={22} /> مقایسه انتخابی{' '}
-            <span className="smart-count">{selection.length.toLocaleString('fa-IR')}/۳</span>
-          </h2>
-          {selection.length === 0 ? (
-            <p className="text-sm text-subtle">دو یا سه کالا از پیشنهادها انتخاب کنید.</p>
-          ) : (
-            <ul className="smart-selection">
-              {selection.map((id) => (
-                <li key={id}>
-                  <span>{products.find((p) => p.id === id)?.name}</span>
-                  <button
-                    aria-label={'حذف ' + products.find((p) => p.id === id)?.name + ' از مقایسه'}
-                    onClick={() => toggle(id)}
-                  >
-                    <PiX size={18} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <button
-            className="store-button w-full!"
-            disabled={selection.length < 2 || pending}
-            onClick={() => append('مقایسه کالاهای انتخاب‌شده', compareSelection(selection, context))}
-          >
-            مقایسه محصولات <PiArrowLeft />
-          </button>
-        </section>
-        <Link href="/shop" className="section-link">
-          بازگشت به کاتالوگ <PiArrowLeft size={18} />
-        </Link>
-      </aside>
+          </section>
+          <Link href="/shop" className="section-link">
+            بازگشت به کاتالوگ <PiArrowLeft size={18} />
+          </Link>
+        </aside>
+      )}
     </div>
   );
 }

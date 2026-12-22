@@ -19,15 +19,27 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fa" dir="rtl" data-scroll-behavior="smooth" className={dastkhat.variable}>
+    <html
+      lang="fa"
+      dir="rtl"
+      data-scroll-behavior="smooth"
+      className={dastkhat.variable}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           رفتن به محتوای اصلی
         </a>
         {children}
-        <Toaster dir="rtl" position="top-center" closeButton />
+        <Toaster
+          dir="rtl"
+          position="bottom-left"
+          mobileOffset={{ bottom: 80, left: 12, right: 12 }}
+          closeButton
+        />
       </body>
     </html>
   );

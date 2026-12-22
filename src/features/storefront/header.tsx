@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import {
   PiTooth,
-  PiMagnifyingGlass,
+  PiUserCircle,
+  PiCreditCard,
+  PiShieldCheck,
+  PiWallet,
+  PiLightning,
   PiHouse,
   PiSquaresFour,
   PiCaretDown,
@@ -15,6 +19,7 @@ import {
 import { SavedLinks } from '@/features/commerce/saved-controls';
 import { CartLink } from './cart-controls';
 import { categories } from './data';
+import { LiveSearch } from './live-search';
 
 export function Logo() {
   return (
@@ -24,7 +29,6 @@ export function Logo() {
       </span>
       <span className="leading-none">
         <strong className="block text-[27px] font-black">دنتورا</strong>
-
       </span>
     </Link>
   );
@@ -34,26 +38,25 @@ export function Header() {
     <header id="site-header" className="store-header">
       <div className="container-dentora header-top">
         <Logo />
-        <form action="/shop" className="search-field">
-          <input
-            name="q"
-            aria-label="جست‌وجوی محصولات"
-            placeholder="نام محصول، برند یا تجهیزات مورد نیاز شما…"
-          />
-          <button aria-label="جست‌وجو" type="submit">
-            <PiMagnifyingGlass size={23} />
-          </button>
-        </form>
+        <LiveSearch />
         <div className="header-actions">
           <SavedLinks />
           <CartLink />
+          <Link
+            className="icon-action account-link"
+            href="/profile"
+            aria-label="ورود و حساب کاربری"
+          >
+            <PiUserCircle size={25} />
+          </Link>
         </div>
       </div>
       <div className="desktop-nav">
         <div className="container-dentora nav-inner">
           <details className="category-menu">
             <summary>
-              <PiSquaresFour size={20} /> دسته‌بندی محصولات <PiCaretDown size={15} />
+              <PiSquaresFour size={20} /> دسته‌بندی محصولات{' '}
+              <PiCaretDown size={15} />
             </summary>
             <div className="menu-popover">
               {categories.map((c) => (
@@ -97,6 +100,14 @@ export function Header() {
           مجله
         </Link>
       </nav>
+      <Link
+        href="/assistant"
+        className="floating-ai"
+        aria-label="گفت‌وگو با دستیار خرید"
+      >
+        <PiSparkle size={25} />
+        <span>دستیار خرید</span>
+      </Link>
     </header>
   );
 }
@@ -137,15 +148,41 @@ export function Footer() {
             <Link href="/#showroom">نمایشگاه سه‌بعدی</Link>
           </div>
         </div>
+        <div className="footer-trust">
+          <div>
+            <h3>نمادها و روش‌های پرداخت</h3>
+            <p>نمایشی؛ بدون مجوز یا اتصال واقعی</p>
+          </div>
+          <div className="trust-grid">
+            {[
+              { Icon: PiShieldCheck, label: 'اینماد' },
+              { Icon: PiWallet, label: 'ترب‌پی' },
+              { Icon: PiLightning, label: 'اسنپ‌پی' },
+              { Icon: PiCreditCard, label: 'درگاه پرداخت' },
+            ].map(({ Icon, label }) => (
+              <div className="trust-box" key={label}>
+                <Icon size={30} />
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="footer-bottom">
           <p>دنتورا — تجربه خرید آزمایشی</p>
           <p>
             طراحی و توسعه:{' '}
-            <a href="https://www.alirezaeii.ir/fa" className="underline underline-offset-4">
+            <a
+              href="https://www.alirezaeii.ir/fa"
+              className="underline underline-offset-4"
+            >
               علی رضایی
             </a>
           </p>
-          <a className="footer-top-link" href="#site-header" aria-label="بازگشت به بالای صفحه">
+          <a
+            className="footer-top-link"
+            href="#site-header"
+            aria-label="بازگشت به بالای صفحه"
+          >
             <PiArrowUp size={20} />
           </a>
         </div>
