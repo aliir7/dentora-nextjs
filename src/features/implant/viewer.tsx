@@ -17,7 +17,7 @@ import './viewer.css';
 const Scene = dynamic(() => import('./scene'), { ssr: false });
 const labels = ['روکش سرامیکی', 'اباتمنت', 'فیکسچر تیتانیومی'];
 type Mode = 'poster' | 'loading' | 'ready' | 'fallback';
-export function ImplantViewer() {
+export function ImplantViewer({ posterSrc = '/images/hero.webp', activateOnMount = false }: { posterSrc?: string; activateOnMount?: boolean } = {}) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; angle: number } | null>(null);
   const [mode, setMode] = useState<Mode>('poster');
@@ -39,6 +39,11 @@ export function ImplantViewer() {
   const start = useCallback(() => {
     setMode(supportsWebGL() ? 'loading' : 'fallback');
   }, []);
+  useEffect(() => {
+    if (!activateOnMount) return;
+    const frame = requestAnimationFrame(start);
+    return () => cancelAnimationFrame(frame);
+  }, [activateOnMount, start]);
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => reduce(query.matches);
@@ -75,7 +80,7 @@ export function ImplantViewer() {
   return (
     <div ref={box} className="hero-visual implant" data-live={live} data-mode={mode}>
       <Image
-        src="/images/hero.webp"
+        src={posterSrc}
         alt="نمای تفکیک‌شده تاج سرامیکی و ایمپلنت تیتانیومی"
         fill
         sizes="(max-width: 767px) 100vw, 54vw"

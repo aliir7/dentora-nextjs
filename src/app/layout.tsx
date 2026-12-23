@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Toaster } from 'sonner';
 import './globals.css';
+import './refinement.css';
 
 const dastkhat = localFont({
   src: './fonts/Dastkhat-Variable.woff2',

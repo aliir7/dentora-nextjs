@@ -5,15 +5,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   PiArrowLeft,
-  PiArrowRight,
   PiPhone,
   PiUserCircle,
   PiHeart,
   PiPackage,
   PiSignOut,
+  PiScales,
+  PiHouse,
+  PiPencilSimple,
 } from 'react-icons/pi';
 import { normalizePersian } from '@/lib/format';
 import { toast } from 'sonner';
+import { useCommerce, useMounted } from '@/features/commerce/store';
 const KEY = 'dentora-demo-account';
 export function LoginForm() {
   const [phone, setPhone] = useState(''),
@@ -42,28 +45,23 @@ export function LoginForm() {
     <section className="login-shell">
       <div className="login-visual">
         <Image
-          src="/images/hero.webp"
-          alt="نمای تفکیک‌شده ایمپلنت"
+          src="/images/editorial-clinic.webp"
+          alt="مطب مجهز دندان‌پزشکی"
           fill
           sizes="(max-width:767px) 100vw, 45vw"
           className="object-cover"
         />
         <div>
-          <h2>دقت در هر انتخاب.</h2>
-          <p>حساب کاربری دنتورا</p>
+          <h2>همراه دندان‌پزشکان</h2>
+          <p>تجهیزات تخصصی برای مطب شما</p>
         </div>
       </div>
       <div className="login-content">
-        <Link href="/" className="section-link">
-          <PiArrowRight /> بازگشت به خانه
-        </Link>
-        <span className="account-symbol">
-          <PiPhone size={32} />
-        </span>
-        <h1>{step ? 'تأیید شماره موبایل' : 'ورود یا ثبت‌نام'}</h1>
+
+        <h1>{step ? 'کد تأیید را وارد کنید' : 'ورود یا ثبت‌نام'}</h1>
         <p>
           {step
-            ? 'کد نمونه شش‌رقمی را وارد کنید.'
+            ? 'کد نمونه شش‌رقمی را برای شماره ' + phone + ' وارد کنید.'
             : 'برای ادامه، شماره موبایل خود را وارد کنید.'}
         </p>
         <form
@@ -90,6 +88,8 @@ export function LoginForm() {
           <label htmlFor="account-input">
             {step ? 'کد ورود' : 'شماره موبایل'}
           </label>
+          <div className={step ? 'otp-wrap' : 'phone-wrap'}>
+          {step ? <div className="otp-cells" dir="ltr" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <span key={index} data-current={index === otp.length}>{otp[index]?.replace(/\d/, d => Number(d).toLocaleString('fa-IR')) || '–'}</span>)}</div> : null}
           <input
             ref={field}
             id="account-input"
@@ -101,7 +101,7 @@ export function LoginForm() {
             maxLength={step ? 6 : 11}
             aria-invalid={Boolean(error)}
             aria-describedby="account-error"
-            className={step ? 'otp-field' : ''}
+            className={step ? 'otp-field otp-native' : ''}
             onChange={(e) => {
               const val = normalizePersian(e.target.value)
                 .replace(/\D/g, '')
@@ -112,6 +112,7 @@ export function LoginForm() {
             }}
             placeholder={step ? '123456' : '09xxxxxxxxx'}
           />
+          </div>
           <span id="account-error" role="alert">
             {error}
           </span>
@@ -145,6 +146,10 @@ export function LoginForm() {
   );
 }
 export function Profile() {
+  const mounted = useMounted();
+  const orders = useCommerce(s => s.orders);
+  const favorites = useCommerce(s => s.favorites.length);
+  const compare = useCommerce(s => s.compare.length);
   const [phone, setPhone] = useState<string | null | undefined>(undefined),
     router = useRouter();
   useEffect(() => {
@@ -169,35 +174,31 @@ export function Profile() {
         </Link>
       </section>
     );
+  const links = [
+    { href: '/orders', Icon: PiPackage, name: 'سفارش‌های من', count: orders.length },
+    { href: '/favorites', Icon: PiHeart, name: 'علاقه‌مندی‌ها', count: favorites },
+    { href: '/compare', Icon: PiScales, name: 'مقایسه محصولات', count: compare },
+  ];
   return (
-    <section className="profile-shell">
-      <div className="profile-heading">
-        <PiUserCircle size={60} />
-        <div>
-          <h1>حساب کاربری من</h1>
-          <p dir="ltr">{phone}</p>
+    <section className="profile-dashboard">
+      <aside className="profile-sidebar">
+        <div className="profile-person"><PiUserCircle size={54} /><div><strong>کاربر دنتورا</strong><p dir="ltr">{phone}</p></div></div>
+        <Link href="/profile" aria-current="page"><PiHouse /> پیشخوان</Link>
+        {links.map(({href,Icon,name}) => <Link key={href} href={href}><Icon /> {name}</Link>)}
+        <a href="#account-info"><PiPhone /> اطلاعات حساب</a>
+        <button type="button" className="profile-logout" onClick={() => {
+          try { sessionStorage.removeItem(KEY); } catch {}
+          setPhone(null); router.push('/login');
+        }}><PiSignOut /> خروج</button>
+      </aside>
+      <div className="profile-main">
+        <h1 className="title-section">حساب کاربری من</h1>
+        <div className="profile-welcome"><div><h2>به دنتورا خوش آمدید</h2><p>سفارش‌ها و انتخاب‌های خود را مدیریت کنید.</p></div><Image src="/images/editorial-clinic.webp" alt="" fill loading="eager" sizes="(max-width:767px) 100vw, 65vw" className="object-cover" /></div>
+        <div className="profile-quick">{links.map(({href,Icon,name,count}) => <Link key={href} href={href}><Icon size={28}/><div><strong>{name}</strong><p>{mounted ? count.toLocaleString('fa-IR') : '–'}</p></div><PiArrowLeft /></Link>)}</div>
+        <div className="profile-panels">
+          <section className="profile-recent"><h2>سفارش‌های اخیر</h2>{mounted && orders.length ? <ul>{orders.slice(0,3).map(o => <li key={o.id}><Link href={'/orders?order='+encodeURIComponent(o.id)}>سفارش {o.id} <PiArrowLeft /></Link></li>)}</ul> : <div className="profile-empty"><PiPackage size={44}/><strong>هنوز سفارشی ثبت نکرده‌اید.</strong><Link href="/shop" className="store-button">مشاهده فروشگاه</Link></div>}</section>
+          <section id="account-info" className="profile-info"><h2>شماره موبایل حساب</h2><p dir="ltr">{phone}</p><Link className="section-link" href="/login"><PiPencilSimple /> ویرایش شماره با ورود مجدد</Link><small>حساب نمایشی؛ اطلاعات فقط در مرورگر نگهداری می‌شوند.</small></section>
         </div>
-        <button
-          className="hero-secondary"
-          onClick={() => {
-            try {
-              sessionStorage.removeItem(KEY);
-            } catch {}
-            setPhone(null);
-            router.push('/login');
-          }}
-        >
-          <PiSignOut /> خروج
-        </button>
-      </div>
-      <p>حساب نمایشی؛ اطلاعات فقط در نشست مرورگر نگهداری می‌شوند.</p>
-      <div className="profile-links">
-        <Link href="/orders">
-          <PiPackage size={32} /> سفارش‌های من <PiArrowLeft />
-        </Link>
-        <Link href="/favorites">
-          <PiHeart size={32} /> علاقه‌مندی‌ها <PiArrowLeft />
-        </Link>
       </div>
     </section>
   );

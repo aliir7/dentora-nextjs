@@ -62,14 +62,14 @@ export default function Home() {
               href="/shop"
             />
             <div className="category-grid">
-              {categories.slice(0, 5).map((c) => (
+              {categories.map((c) => (
                 <Link
                   className="category-card"
                   href={`/shop?category=${c.id}`}
                   key={c.id}
                 >
                   <ProductImage
-                    src={`/images/category-${c.id}.webp`}
+                    src={c.id === 'endo' ? undefined : `/images/category-${c.id}.webp`}
                     index={c.image}
                     alt=""
                     className="category-photo"
@@ -80,6 +80,21 @@ export default function Home() {
                   </div>
                 </Link>
               ))}
+            </div>
+          </Reveal>
+          <Reveal className="offers-panel" id="offers">
+            <div className="offers-intro">
+              <h2>پیشنهادهای ویژه</h2>
+              <Link className="section-link" href="/shop?offers=1">
+                همه پیشنهادها <PiArrowLeft />
+              </Link>
+            </div>
+            <div className="offer-products">
+              {products
+                .filter((p) => p.oldPrice)
+                .map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
             </div>
           </Reveal>
           <Reveal className="home-ai store-section" id="assistant">
@@ -101,21 +116,6 @@ export default function Home() {
               </Link>
             </div>
             <AssistantChat initialQuery="" embedded />
-          </Reveal>
-          <Reveal className="offers-panel" id="offers">
-            <div className="offers-intro">
-              <h2>پیشنهادهای ویژه</h2>
-              <Link className="section-link" href="/shop?offers=1">
-                همه پیشنهادها <PiArrowLeft />
-              </Link>
-            </div>
-            <div className="offer-products">
-              {products
-                .filter((p) => p.oldPrice)
-                .map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-            </div>
           </Reveal>
           <Reveal className="store-section">
             <Heading

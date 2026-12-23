@@ -59,3 +59,25 @@ test('shop favorites and comparison show feedback', async ({ page }) => {
   await expect(page.getByText('به مقایسه اضافه شد')).toBeVisible();
   await expect(page.getByRole('link', { name: 'مشاهده مقایسه' })).toBeVisible();
 });
+
+test('product review form, score ordering and account panel', async ({ page }) => {
+  await page.goto('/products/implant-kit');
+  await page.getByLabel('مرتب‌سازی').selectOption('low');
+  await expect(page.locator('.review-quote').first()).toContainText('۴ از ۵');
+  await page.getByRole('button', { name: 'ثبت نظر', exact: true }).click();
+  await page.getByLabel('متن نظر').fill('نظر آزمایشی من درباره بسته‌بندی');
+  await page.getByRole('button', { name: 'ثبت نظر آزمایشی' }).click();
+  await expect(page.getByText('نظر آزمایشی من درباره بسته‌بندی')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('نظر آزمایشی من درباره بسته‌بندی')).toBeVisible();
+  await page.goto('/login');
+  await page.getByLabel('شماره موبایل').fill('09123456789');
+  await page.getByRole('button', { name: 'دریافت کد ورود' }).click();
+  await page.getByLabel('کد ورود').fill('۱۲۳۴۵۶');
+  await expect(page.locator('.otp-cells span')).toHaveCount(6);
+  await page.getByRole('button', { name: 'تأیید و ورود' }).click();
+  await expect(page.getByRole('heading', { name: 'حساب کاربری من' })).toBeVisible();
+  await expect(page.locator('.profile-quick').getByRole('link', { name: /مقایسه محصولات/ })).toBeVisible();
+  await page.getByRole('button', { name: 'خروج', exact: true }).click();
+  await expect(page).toHaveURL(/login/);
+});

@@ -1,17 +1,20 @@
 'use client';
 import Image from 'next/image';
 import { useState } from 'react';
-import { PiMagnifyingGlassPlus, PiMagnifyingGlassMinus, PiPlus, PiMinus } from 'react-icons/pi';
+import { PiMagnifyingGlassPlus, PiMagnifyingGlassMinus, PiPlus, PiMinus, PiCube } from 'react-icons/pi';
+import { ImplantViewer } from '@/features/implant/viewer';
+import { formatToman } from '@/lib/format';
 import { AddButton } from '@/features/storefront/cart-controls';
 import { FavoriteButton, CompareButton } from './saved-controls';
-export function ProductGallery({ index, name }: { index: number; name: string }) {
+export function ProductGallery({ index, name, implant = false }: { index: number; name: string; implant?: boolean }) {
   const [detail, setDetail] = useState(false),
     [zoom, setZoom] = useState(false);
-  const image = '/images/product-' + index + '.webp';
+  const [threeD, setThreeD] = useState(false);
+  const image = implant ? '/images/implant-gallery.webp' : '/images/product-' + index + '.webp';
   return (
     <section aria-label="تصاویر محصول">
       <div className="gallery-stage">
-        <Image
+        {threeD ? <ImplantViewer activateOnMount posterSrc="/images/implant-hero-blue.webp" /> : <Image
           src={image}
           alt={name}
           loading="eager"
@@ -20,15 +23,16 @@ export function ProductGallery({ index, name }: { index: number; name: string })
           sizes="(max-width: 900px) 90vw, 48vw"
           className="object-contain gallery-image"
           style={{ transform: 'scale(' + (zoom ? 2.2 : detail ? 1.55 : 1) + ')' }}
-        />
-        <button
+        />}
+        {implant && <button className="gallery-model" type="button" onClick={() => setThreeD((v) => !v)}><PiCube /> {threeD ? 'بازگشت به تصاویر' : 'نمایش سه‌بعدی'}</button>}
+        {!threeD && <button
           type="button"
           className="icon-action gallery-zoom"
           aria-label={zoom ? 'کاهش بزرگ‌نمایی' : 'بزرگ‌نمایی تصویر'}
           onClick={() => setZoom(!zoom)}
         >
           {zoom ? <PiMagnifyingGlassMinus size={23} /> : <PiMagnifyingGlassPlus size={23} />}
-        </button>
+        </button>}
       </div>
       <div className="flex gap-3 mt-4">
         {[false, true].map((crop) => (
@@ -38,6 +42,7 @@ export function ProductGallery({ index, name }: { index: number; name: string })
             className="gallery-thumb"
             aria-pressed={detail === crop}
             onClick={() => {
+              setThreeD(false);
               setDetail(crop);
               setZoom(false);
             }}
@@ -59,11 +64,11 @@ export function ProductGallery({ index, name }: { index: number; name: string })
     </section>
   );
 }
-export function PurchaseControls({ id }: { id: string }) {
+export function PurchaseControls({ id, price }: { id: string; price: number }) {
   const [amount, setAmount] = useState(1);
   return (
     <>
-      <div className="flex flex-wrap gap-3 items-center mt-6">
+      <div className="detail-purchase">
         <div className="purchase-quantity" role="group" aria-label="تعداد محصول">
           <button
             className="icon-action"
@@ -85,7 +90,7 @@ export function PurchaseControls({ id }: { id: string }) {
             <PiMinus />
           </button>
         </div>
-        <AddButton id={id} full amount={amount} />
+        <div className="detail-purchase-action"><span className="mobile-total">{formatToman(price * amount)}</span><AddButton id={id} full amount={amount} /></div>
       </div>
       <div className="flex items-center gap-2 mt-4">
         <FavoriteButton id={id} />

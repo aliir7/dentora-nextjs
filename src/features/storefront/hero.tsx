@@ -9,10 +9,15 @@ import {
   PiCaretRight,
   PiCaretLeft,
 } from 'react-icons/pi';
+import { products } from './data';
+import { ProductImage } from './product-image';
+import { formatToman } from '@/lib/format';
 import { ImplantViewer } from '@/features/implant/viewer';
 export function StoreHero() {
   const [slide, setSlide] = useState(0);
+  const offer = products.find((p) => p.id === 'composite')!;
   return (
+    <div className="home-feature">
     <section
       className="store-hero"
       aria-roledescription="اسلایدر"
@@ -76,7 +81,7 @@ export function StoreHero() {
         </div>
       </div>
       {slide === 0 ? (
-        <ImplantViewer />
+        <ImplantViewer posterSrc="/images/implant-hero-blue.webp" />
       ) : (
         <div className="hero-visual hero-chair">
           <Image
@@ -89,5 +94,22 @@ export function StoreHero() {
         </div>
       )}
     </section>
+    <aside className="hero-promos" aria-label="پیشنهادهای فروشگاه">
+      <article className="hero-promo hero-promo-offer">
+        <div><span className="promo-label">پیشنهاد روز</span>
+          <h2>{offer.name}</h2>
+          <p className="promo-price">{formatToman(offer.price)}</p>
+          <Link className="hero-secondary" href={`/products/${offer.id}`}>مشاهده محصول <PiArrowLeft /></Link>
+        </div>
+        <ProductImage index={offer.image} alt={offer.name} eager />
+      </article>
+      <article className="hero-promo hero-promo-clinic">
+        <div><h2>تجهیز کامل مطب</h2><p>انتخاب تجهیزات تخصصی</p>
+          <Link className="hero-secondary" href="/shop?category=equipment">مشاهده تجهیزات <PiArrowLeft /></Link>
+        </div>
+        <ProductImage index={0} alt="یونیت دندان‌پزشکی" eager />
+      </article>
+    </aside>
+    </div>
   );
 }

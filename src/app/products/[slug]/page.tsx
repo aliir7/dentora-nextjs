@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { Header, Footer } from '@/features/storefront/header';
 import { ProductGallery, PurchaseControls } from '@/features/commerce/product-detail';
 import { ProductCard } from '@/features/storefront/product-card';
-import { PiPackage, PiShoppingBag } from 'react-icons/pi';
+import { PiPackage, PiShoppingBag, PiStarFill } from 'react-icons/pi';
 import { products, categories } from '@/features/storefront/data';
+import { summarizeReviews } from '@/features/assistant/reviews';
 import { formatToman } from '@/lib/format';
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.id }));
@@ -23,25 +24,28 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = products.find((p) => p.id === slug);
   if (!p) notFound();
   const category = categories.find((c) => c.id === p.category);
+  const reviews = summarizeReviews(p.id);
   return (
     <>
       <Header />
-      <main id="main-content" className="container-dentora py-8">
+      <main id="main-content" className="container-dentora product-detail-page">
         <div className="text-sm text-subtle">
           <Link href="/shop">فروشگاه</Link> /{' '}
           <Link href={`/shop?category=${p.category}`}>{category?.name}</Link>
         </div>
-        <div className="grid gap-8 rounded-3xl border border-line bg-paper p-5 md:p-8 lg:grid-cols-2 mt-5">
-          <ProductGallery index={p.image} name={p.name} />
-          <div className="self-center">
+        <div className="detail-top">
+          <ProductGallery index={p.image} name={p.name} implant={p.id === 'implant-kit'} />
+          <div className="detail-buy-panel">
             <p dir="ltr" className="text-right text-subtle">
               {p.brand}
             </p>
-            <h1 className="title-section mt-2">{p.name}</h1>
+            <h1>{p.name}</h1>
+            {reviews.average !== null && <a className="detail-rating" href="#reviews"><PiStarFill /> {reviews.average.toLocaleString('fa-IR', { maximumFractionDigits: 1 })} <span>({reviews.count.toLocaleString('fa-IR')} نظر نمونه)</span></a>}
+            <p className="detail-category">{category?.name}</p>
             <p className="text-subtle mt-4">{p.description}</p>
-            <p className="mt-6 font-bold text-2xl text-primary">{formatToman(p.price)}</p>
+            <p className="detail-price">{formatToman(p.price)}</p>
             {p.oldPrice && <del className="text-sm text-subtle">{formatToman(p.oldPrice)}</del>}
-            <PurchaseControls id={p.id} />
+            <PurchaseControls id={p.id} price={p.price} />
             <Link href="/cart" className="section-link mt-5">
               <PiShoppingBag size={20} /> مشاهده سبد خرید
             </Link>
@@ -57,7 +61,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </p>
           </div>
         </div>
-        <section className="store-section commerce-panel">
+        <nav className="detail-tabs" aria-label="بخش‌های محصول">
+          <a href="#overview">معرفی محصول</a><a href="#specifications">مشخصات فنی</a><a href="#reviews">نظرات کاربران</a>
+        </nav>
+        <section id="overview" className="detail-overview">
+          <h2 className="title-section">معرفی محصول</h2><p>{p.description}</p>
+        </section>
+        <section id="specifications" className="store-section commerce-panel">
           <h2 className="title-section mb-4">مشخصات محصول</h2>
           <dl className="spec-list">
             <div>
@@ -77,7 +87,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </dl>
           <p className="text-subtle mt-4">{p.description}</p>
         </section>
-        <div className="store-section">
+        <div className="store-section" id="reviews">
           <ReviewSummary id={p.id} />
           <Link
             className="section-link mt-3"
