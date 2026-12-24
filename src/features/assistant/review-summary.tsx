@@ -44,7 +44,7 @@ export function ReviewSummary({ id, compact = false }: { id: string; compact?: b
       </div>}
       <div className={compact ? '' : 'review-body'}>
         <div className="review-distribution">
-          <strong>{number.format(summary.average!)}</strong><span className="rating-stars" aria-label={number.format(summary.average!)+' از پنج'}>{[1,2,3,4,5].map(i => <PiStarFill key={i} style={{opacity:i <= Math.round(summary.average!) ? 1 : .25}} />)}</span><small>{number.format(summary.count)} نظر نمونه</small>
+          <strong>{number.format(summary.average!)}</strong><span className="rating-stars" role="img" aria-label={number.format(summary.average!)+' از پنج'}>{[1,2,3,4,5].map(i => <PiStarFill key={i} style={{opacity:i <= Math.round(summary.average!) ? 1 : .25}} />)}</span><small>{number.format(summary.count)} نظر نمونه</small>
           {!compact && [5,4,3,2,1].map(rating => { const count=reviews.filter(r=>r.rating===rating).length; return <div key={rating} className="rating-bar"><span>{number.format(rating)} ستاره</span><meter min={0} max={summary.count} value={count} aria-label={number.format(rating)+' ستاره'} /><small>{number.format(count)}</small></div>; })}
         </div>
         <details className="review-details" open={!compact || undefined}>

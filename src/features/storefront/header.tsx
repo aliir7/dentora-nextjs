@@ -8,7 +8,6 @@ import {
   PiLightning,
   PiHouse,
   PiSquaresFour,
-  PiCaretDown,
   PiShoppingBag,
   PiSparkle,
   PiBookOpen,
@@ -20,6 +19,7 @@ import { SavedLinks } from '@/features/commerce/saved-controls';
 import { CartLink } from './cart-controls';
 import { categories } from './data';
 import { LiveSearch } from './live-search';
+import { CategoryMenu, NavLink, FloatingAssistant } from './navigation';
 
 export function Logo() {
   return (
@@ -51,63 +51,44 @@ export function Header() {
           </Link>
         </div>
       </div>
-      <div className="desktop-nav">
+      <nav className="desktop-nav" aria-label="ناوبری اصلی">
         <div className="container-dentora nav-inner">
-          <details className="category-menu">
-            <summary>
-              <PiSquaresFour size={20} /> دسته‌بندی محصولات{' '}
-              <PiCaretDown size={15} />
-            </summary>
-            <div className="menu-popover">
-              {categories.map((c) => (
-                <Link key={c.id} href={`/shop?category=${c.id}`}>
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-          </details>
+          <CategoryMenu />
           <Link href="/#brands">برندها</Link>
           <Link href="/shop?category=equipment">تجهیز مطب</Link>
-          <Link href="/magazine">مجله دنتورا</Link>
-          <Link href="/orders">سفارش‌های من</Link>
-          <Link href="/assistant" className="smart-nav">
+          <NavLink href="/magazine">مجله دنتورا</NavLink>
+          <NavLink href="/orders">سفارش‌های من</NavLink>
+          <NavLink href="/assistant" className="smart-nav">
             <PiSparkle size={18} /> دستیار خرید
-          </Link>
-          <Link className="nav-offer" href="/contact">
+          </NavLink>
+          <NavLink className="nav-offer" href="/contact">
             <PiHeadset size={18} /> پشتیبانی تخصصی
-          </Link>
+          </NavLink>
         </div>
-      </div>
+      </nav>
       <nav className="mobile-nav" aria-label="ناوبری موبایل">
-        <Link href="/">
+        <NavLink href="/">
           <PiHouse size={24} />
           خانه
-        </Link>
-        <Link href="/shop">
+        </NavLink>
+        <NavLink href="/shop">
           <PiSquaresFour size={24} />
           فروشگاه
-        </Link>
-        <Link href="/assistant">
+        </NavLink>
+        <NavLink href="/assistant">
           <PiSparkle size={24} />
           دستیار خرید
-        </Link>
-        <Link href="/cart">
+        </NavLink>
+        <NavLink href="/cart">
           <PiShoppingBag size={24} />
           سبد خرید
-        </Link>
-        <Link href="/magazine">
+        </NavLink>
+        <NavLink href="/magazine">
           <PiBookOpen size={24} />
           مجله
-        </Link>
+        </NavLink>
       </nav>
-      <Link
-        href="/assistant"
-        className="floating-ai"
-        aria-label="گفت‌وگو با دستیار خرید"
-      >
-        <PiSparkle size={25} />
-        <span>دستیار خرید</span>
-      </Link>
+      <FloatingAssistant />
     </header>
   );
 }
@@ -124,7 +105,7 @@ export function Footer() {
             </Link>
           </div>
           <div>
-            <h3>دسته‌بندی محصولات</h3>
+            <h2>دسته‌بندی محصولات</h2>
             {categories.map((c) => (
               <Link key={c.id} href={`/shop?category=${c.id}`}>
                 {c.name}
@@ -132,7 +113,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h3>مسیر خرید</h3>
+            <h2>مسیر خرید</h2>
             <Link href="/shop">همه محصولات</Link>
             <Link href="/cart">سبد خرید</Link>
             <Link href="/favorites">علاقه‌مندی‌ها</Link>
@@ -141,7 +122,7 @@ export function Footer() {
             <Link href="/#brands">برندها</Link>
           </div>
           <div>
-            <h3>دنتورا</h3>
+            <h2>دنتورا</h2>
             <Link href="/magazine">مجله دنتورا</Link>
             <Link href="/about">درباره ما</Link>
             <Link href="/contact">تماس با ما</Link>
@@ -150,7 +131,7 @@ export function Footer() {
         </div>
         <div className="footer-trust">
           <div>
-            <h3>نمادها و روش‌های پرداخت</h3>
+            <h2>نمادها و روش‌های پرداخت</h2>
             <p>نمایشی؛ بدون مجوز یا اتصال واقعی</p>
           </div>
           <div className="trust-grid">

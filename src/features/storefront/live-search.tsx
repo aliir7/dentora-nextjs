@@ -111,11 +111,12 @@ export function LiveSearch() {
     <Dialog.Root open={open} onOpenChange={changeOpen}>
       <Dialog.Trigger
         className="search-field live-search-trigger"
-        aria-label="باز کردن جست‌وجو"
+        aria-label="جست‌وجوی محصول، برند یا تجهیزات... Ctrl K — باز کردن جست‌وجو"
+        aria-keyshortcuts="Control+K Meta+K"
       >
         <PiMagnifyingGlass size={23} />
         <span>جست‌وجوی محصول، برند یا تجهیزات...</span>
-        <kbd>Ctrl K</kbd>
+        <kbd aria-hidden="true">Ctrl K</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="story-overlay" />

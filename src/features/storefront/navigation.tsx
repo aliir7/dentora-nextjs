@@ -1,0 +1,64 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, type ComponentProps } from 'react';
+import { PiCaretDown, PiSparkle, PiSquaresFour } from 'react-icons/pi';
+import { categories } from './data';
+
+export function NavLink({ href, ...props }: ComponentProps<typeof Link> & { href: string }) {
+  const pathname = usePathname();
+  const exact = pathname === href;
+  const section = href !== '/' && (
+    pathname.startsWith(href + '/') ||
+    (href === '/shop' && pathname.startsWith('/products/')) ||
+    (href === '/cart' && pathname === '/checkout')
+  );
+  return <Link href={href} aria-current={exact ? 'page' : section ? 'location' : undefined} {...props} />;
+}
+
+export function CategoryMenu() {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function closeOutside(event: PointerEvent) {
+      if (menu.current?.open && !menu.current.contains(event.target as Node)) {
+        menu.current.open = false;
+      }
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && menu.current?.open) {
+        menu.current.open = false;
+        menu.current.querySelector('summary')?.focus();
+        event.preventDefault();
+      }
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
+  return (
+    <details className="category-menu" ref={menu}>
+      <summary><PiSquaresFour size={20} /> دسته‌بندی محصولات <PiCaretDown size={15} /></summary>
+      <div className="menu-popover">
+        {categories.map(c => (
+          <Link key={c.id} href={`/shop?category=${c.id}`} onClick={() => { if (menu.current) menu.current.open = false; }}>
+            {c.name}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+export function FloatingAssistant() {
+  const pathname = usePathname();
+  if (pathname === '/assistant') return null;
+  return (
+    <Link href="/assistant" className="floating-ai" aria-label="گفت‌وگو با دستیار خرید">
+      <PiSparkle size={25} /><span>دستیار خرید</span>
+    </Link>
+  );
+}

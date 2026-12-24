@@ -221,3 +221,30 @@
 .implant:not([data-live="true"]) > img { object-fit:contain; object-position:center; }
 .home-feature .store-hero .implant:not([data-live="true"]) > img { object-fit:contain; }
 .filter-sheet .filter-heading { display:none; }
+
+/* Final navigation polish: stable layout and contextual active states. */
+.nav-inner > a[aria-current] {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.mobile-nav a[aria-current] {
+  color: var(--color-brand);
+  background: var(--color-section);
+  border-radius: var(--radius-control);
+  font-weight: 750;
+}
+.mobile-nav a[aria-current] > svg {
+  color: var(--color-brand);
+  filter: drop-shadow(0 1px 0 var(--color-accent));
+}
+@media (max-width: 359px) {
+  .store-header .header-top { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .store-header .dentora-logo { gap: 4px; }
+  .store-header .dentora-logo strong { font-size: 21px; }
+  .store-header .logo-mark { width: 30px; height: 40px; }
+  .store-header .logo-mark svg { width: 28px; height: 28px; }
+  .store-header .header-actions { gap: 2px; }
+  .store-header .account-link { width: 44px; }
+}

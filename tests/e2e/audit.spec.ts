@@ -3,7 +3,7 @@ test('RTL layout fits the supported widths', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'Explicit viewport matrix');
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [375, 768, 1024, 1440, 1920]) {
+  for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of [
       '/',
