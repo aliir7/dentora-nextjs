@@ -21,7 +21,7 @@ export const articles: Article[] = [
     title: 'از کجا برای تجهیز مطب شروع کنیم؟',
     description: 'یک چارچوب ساده برای مرتب‌کردن نیازها، بودجه و انتخاب تجهیزات اصلی.',
     topic: 'equipment',
-    image: '/images/editorial-clinic.webp',
+    image: '/images/editorial-clinic-plum.webp',
     alt: 'یونیت دندان‌پزشکی در فضای نمایشگاه',
     productIds: ['chair', 'scaler', 'autoclave'],
     sections: [

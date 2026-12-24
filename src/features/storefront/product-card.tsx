@@ -1,18 +1,38 @@
 import Link from 'next/link';
-import { FavoriteButton, CompareButton } from '@/features/commerce/saved-controls';
+import {
+  FavoriteButton,
+  CompareButton,
+} from '@/features/commerce/saved-controls';
 import { ProductImage } from './product-image';
 import { AddButton } from './cart-controls';
 import { formatToman } from '@/lib/format';
 import type { Product } from './data';
-export function ProductCard({ product: p, eager = false }: { product: Product; eager?: boolean }) {
+import { summarizeReviews } from '../assistant/reviews';
+import { PiStarFill } from 'react-icons/pi';
+export function ProductCard({
+  product: p,
+  eager = false,
+}: {
+  product: Product;
+  eager?: boolean;
+}) {
+  const rating = summarizeReviews(p.id);
   return (
     <article className="product-card">
       <div className="card-media">
         <Link href={`/products/${p.id}`} className="block relative">
-          <ProductImage eager={eager} index={p.image} alt={p.name} className="rounded-[20px]" />
+          <ProductImage
+            eager={eager}
+            index={p.image}
+            alt={p.name}
+            className="rounded-[20px]"
+          />
           {p.oldPrice && (
             <span className="discount-tag">
-              {Math.round((1 - p.price / p.oldPrice) * 100).toLocaleString('fa-IR')}٪ تخفیف
+              {Math.round((1 - p.price / p.oldPrice) * 100).toLocaleString(
+                'fa-IR',
+              )}
+              ٪ تخفیف
             </span>
           )}
         </Link>
@@ -21,20 +41,33 @@ export function ProductCard({ product: p, eager = false }: { product: Product; e
           <CompareButton id={p.id} />
         </div>
       </div>
-      <div className="flex-1 pt-3">
-        <span className="text-xs text-subtle" dir="ltr">
+      <div className="product-card-info">
+        <span className="product-brand" dir="ltr">
           {p.brand}
         </span>
-        <Link href={`/products/${p.id}`} className="block font-bold text-[15px] mt-1">
+        <Link href={`/products/${p.id}`} className="product-name">
           {p.name}
         </Link>
+        {rating.count > 0 && (
+          <span className="product-rating">
+            <PiStarFill aria-hidden="true" />{' '}
+            {rating.average?.toLocaleString('fa-IR', {
+              maximumFractionDigits: 1,
+            })}{' '}
+            <span>({rating.count.toLocaleString('fa-IR')} نظر نمونه)</span>
+          </span>
+        )}
       </div>
-      <div className="flex gap-2 justify-between items-end mt-4">
+      <div className="product-card-buy">
         <div>
-          {p.oldPrice && <del className="block text-xs text-subtle">{formatToman(p.oldPrice)}</del>}
-          <strong className="text-primary text-sm">{formatToman(p.price)}</strong>
+          {p.oldPrice && (
+            <del className="block text-xs text-subtle">
+              {formatToman(p.oldPrice)}
+            </del>
+          )}
+          <strong className="product-price">{formatToman(p.price)}</strong>
         </div>
-        <AddButton id={p.id} />
+        <AddButton id={p.id} full />
       </div>
     </article>
   );

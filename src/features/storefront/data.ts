@@ -1,4 +1,4 @@
-import { normalizePersian } from '@/lib/format';
+import { matchesSearch } from './search';
 
 import { priceBound, priceRangeError } from './price-range';
 
@@ -29,7 +29,8 @@ export const products: Product[] = [
     price: 4850000,
     oldPrice: 5400000,
     image: 3,
-    description: 'مجموعه نمایشی فیکسچر و اباتمنت برای بررسی جزئیات ساخت و مقایسه تجهیزات.',
+    description:
+      'مجموعه نمایشی فیکسچر و اباتمنت برای بررسی جزئیات ساخت و مقایسه تجهیزات.',
   },
   {
     id: 'turbine',
@@ -179,15 +180,13 @@ export const brands = [...new Set(products.map((product) => product.brand))];
 export function filterProducts(params: {
   q?: string;
   category?: string;
-  brand?: string;
+  brand?: string | string[];
   sort?: string;
   min?: string;
   max?: string;
   offers?: string;
 }) {
-  const q = normalizePersian(params.q ?? '')
-    .trim()
-    .toLowerCase();
+  const q = params.q ?? '';
   const min = priceBound(params.min);
   const max = priceBound(params.max);
   if (priceRangeError(min, max)) return [];
@@ -196,13 +195,19 @@ export function filterProducts(params: {
       (min === undefined || p.price >= min) &&
       (max === undefined || p.price <= max) &&
       (!q ||
-        normalizePersian(
-          p.name + ' ' + p.brand + ' ' + categories.find((c) => c.id === p.category)?.name,
-        )
-          .toLowerCase()
-          .includes(q)) &&
+        matchesSearch(
+          p.name +
+            ' ' +
+            p.brand +
+            ' ' +
+            categories.find((c) => c.id === p.category)?.name,
+          q,
+        )) &&
       (!params.category || p.category === params.category) &&
-      (!params.brand || p.brand === params.brand) &&
+      (!params.brand ||
+        (Array.isArray(params.brand)
+          ? params.brand.length === 0 || params.brand.includes(p.brand)
+          : p.brand === params.brand)) &&
       (!params.offers || p.oldPrice),
   );
   if (params.sort === 'price-asc') result.sort((a, b) => a.price - b.price);

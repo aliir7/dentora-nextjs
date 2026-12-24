@@ -1,9 +1,9 @@
 import type { MotionValue } from 'motion/react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import { Group, MathUtils, PMREMGenerator } from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { Group, MathUtils } from 'three';
 import { ceramic, thread, turned } from './model';
+import { sceneColor } from '../storefront/scene-color';
 
 type Props = {
   angle: MotionValue<number>;
@@ -17,11 +17,21 @@ type Props = {
   onFail: () => void;
 };
 
-function Assembly({ angle, hover, progress, manual, visible, zoom, reduced, onReady, onFail }: Props) {
+function Assembly({
+  angle,
+  hover,
+  progress,
+  manual,
+  visible,
+  zoom,
+  reduced,
+  onReady,
+  onFail,
+}: Props) {
   const rig = useRef<Group>(null!),
     cap = useRef<Group>(null!),
     joint = useRef<Group>(null!);
-  const { gl, scene, size, invalidate } = useThree();
+  const { gl, size, invalidate } = useThree();
   const ready = useRef(false);
   const pieces = useMemo(
     () => ({
@@ -66,21 +76,13 @@ function Assembly({ angle, hover, progress, manual, visible, zoom, reduced, onRe
     [],
   );
   useEffect(() => {
-    const env = new RoomEnvironment();
-    const pmrem = new PMREMGenerator(gl);
-    const map = pmrem.fromScene(env, 0.02, 0.1, 100, { size: 128 });
-    Object.assign(scene, { environment: map.texture });
-    env.dispose();
-    pmrem.dispose();
     const canvas = gl.domElement;
     canvas.addEventListener('webglcontextlost', onFail);
     invalidate();
     return () => {
       canvas.removeEventListener('webglcontextlost', onFail);
-      Object.assign(scene, { environment: null });
-      map.dispose();
     };
-  }, [gl, scene, invalidate, onFail]);
+  }, [gl, invalidate, onFail]);
   useEffect(() => {
     if (!visible) return;
     const wake = () => invalidate();
@@ -94,10 +96,12 @@ function Assembly({ angle, hover, progress, manual, visible, zoom, reduced, onRe
   }, [angle, hover, progress, visible, manual, zoom, reduced, invalidate]);
   useFrame((state, dt) => {
     if (!visible && ready.current) return;
-    const travel = reduced || manual !== null ? 0 : Math.min(1, progress.get() * 1.45);
+    const travel =
+      reduced || manual !== null ? 0 : Math.min(1, progress.get() * 1.45);
     const spread = manual === null ? 1 - travel : manual ? 1 : 0;
     const g = rig.current;
-    const factor = reduced || !ready.current ? 1 : 1 - Math.exp(-10 * Math.min(0.08, dt));
+    const factor =
+      reduced || !ready.current ? 1 : 1 - Math.exp(-10 * Math.min(0.08, dt));
     let moving = false;
     function approach(value: number, target: number) {
       if (factor === 1 || Math.abs(value - target) < 0.0005) return target;
@@ -109,10 +113,16 @@ function Assembly({ angle, hover, progress, manual, visible, zoom, reduced, onRe
       angle.get() + (reduced ? 0 : hover.get() * 0.55) + travel * 1.7,
     );
     g.rotation.x = approach(g.rotation.x, 0.14 + travel * 0.18);
-    joint.current.position.y = approach(joint.current.position.y, 0.05 + 0.53 * spread);
-    cap.current.position.y = approach(cap.current.position.y, 0.36 + 1.23 * spread);
+    joint.current.position.y = approach(
+      joint.current.position.y,
+      0.05 + 0.53 * spread,
+    );
+    cap.current.position.y = approach(
+      cap.current.position.y,
+      0.36 + 1.23 * spread,
+    );
     g.position.y = approach(g.position.y, 0.29 - 0.61 * spread);
-    const scale = Math.min(size.height / 5.65, size.width / 3.6);
+    const scale = Math.max(1, Math.min(size.height / 5.65, size.width / 3.6));
     const nextZoom = approach(state.camera.zoom, scale * zoom);
     if (nextZoom !== state.camera.zoom) {
       state.camera.zoom = nextZoom;
@@ -124,35 +134,49 @@ function Assembly({ angle, hover, progress, manual, visible, zoom, reduced, onRe
       requestAnimationFrame(onReady);
     }
   });
-  const metal = { metalness: 0.93, roughness: 0.21, color: '#d4d7de', envMapIntensity: 1.02 };
+  const stage = useMemo(() => ({accent: sceneColor('accent'), soft: sceneColor('section'), plum: sceneColor('brand')}), []);
+  const metal = { color: '#b5b4b8', specular: '#ffffff', shininess: 95 };
   return (
     <>
-      <hemisphereLight intensity={0.65} color="#fffaff" groundColor="#d0a792" />
+      <hemisphereLight intensity={1.4} color="#fffaff" groundColor={stage.plum} />
       <directionalLight position={[4, 5, 4]} intensity={1.6} />
-      <directionalLight position={[-3, 2, -3]} intensity={2.2} color="#e2ecff" />
+      <directionalLight
+        position={[-5, 2, 4]}
+        intensity={0.85}
+        color={stage.soft}
+      />
+      <directionalLight
+        position={[-3, 2, -3]}
+        intensity={2.2}
+        color="#fff3e5"
+      />
       <mesh position={[0, -2.37, 0]} rotation-x={0.14}>
         <cylinderGeometry args={[1.42, 1.46, 0.19, 64]} />
-        <meshStandardMaterial color="#edb797" roughness={0.35} metalness={0.18} />
+        <meshPhongMaterial color={stage.accent} shininess={22} />
       </mesh>
-      <group rotation-z={-0.18} ref={rig} position-y={-0.32} rotation-x={0.13} rotation-y={-0.4}>
+      <group
+        rotation-z={-0.18}
+        ref={rig}
+        position-y={-0.32}
+        rotation-x={0.13}
+        rotation-y={-0.4}
+      >
         <group position-y={-1.77}>
           <mesh geometry={pieces.root}>
-            <meshStandardMaterial {...metal} />
+            <meshPhongMaterial {...metal} />
           </mesh>
           <mesh geometry={pieces.screw}>
-            <meshStandardMaterial {...metal} roughness={0.24} />
+            <meshPhongMaterial {...metal} shininess={72} />
           </mesh>
         </group>
         <mesh ref={joint} position-y={0.58} geometry={pieces.connector}>
-          <meshStandardMaterial {...metal} roughness={0.17} />
+          <meshPhongMaterial {...metal} shininess={120} />
         </mesh>
         <mesh ref={cap} position-y={1.59} geometry={pieces.cap}>
-          <meshPhysicalMaterial
+          <meshPhongMaterial
             color="#fff5df"
-            roughness={0.32}
-            clearcoat={0.72}
-            clearcoatRoughness={0.23}
-            envMapIntensity={0.31}
+            specular="#ffffff"
+            shininess={66}
           />
         </mesh>
       </group>

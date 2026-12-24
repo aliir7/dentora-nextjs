@@ -28,7 +28,7 @@
 }
 button[data-added='true'] {
   background: var(--color-success);
-  color: white;
+  color: var(--color-on-dark);
 }
 .quantity-value {
   display: inline-grid;

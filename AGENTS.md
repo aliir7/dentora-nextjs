@@ -1,7 +1,7 @@
 # Dentora project conventions
 
 - This is a Persian RTL dental equipment storefront portfolio. Use Next.js App Router, TypeScript, npm and Tailwind CSS v4. Keep mock data local and do not add a commercial backend, real account or payment, database, or external LLM in the initial scope.
-- The approved design references and architectural decisions are summarized in `docs/technical-plan.md`. Preserve the Dastkhat font, ink navy/peach palette, circular stories, sculpted section edges, and responsive design.
+- The approved design references and architectural decisions are summarized in `docs/technical-plan.md`. Preserve the Dastkhat font, Plum & Champagne palette (v0.11.0 tokens in globals.css), circular stories, sculpted section edges, and responsive design.
 - Use Phosphor icons through `react-icons/pi` only for general controls. Do not introduce Lucide. Keep accessible labels on icon buttons and check RTL direction.
 - Recheck package updates and peer dependencies when changing package versions. Use stable compatible versions without forcing peer resolution. Keep the lockfile.
 - Separate feature logic, fixture data, UI and 3D scenes. Prefer Server Components and client islands. Keep state small and UI accessible, including reduced motion and WebGL fallbacks.

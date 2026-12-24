@@ -25,6 +25,7 @@ export const parts = [
   },
 ] as const;
 export const colors = [
+  { name: 'آلویی', hex: '#704369' },
   { name: 'سرمه‌ای', hex: '#233958' },
   { name: 'سبز دریایی', hex: '#126864' },
   { name: 'آجری', hex: '#a5503b' },

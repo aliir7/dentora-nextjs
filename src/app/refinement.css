@@ -1,0 +1,250 @@
+/* Approved layout — shared commerce and account styling */
+.home-feature { display:grid; grid-template-columns:minmax(0, 1.85fr) minmax(0, 1fr); gap:16px; }
+.dentora-home .home-feature .store-hero { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); min-height:400px; background:radial-gradient(ellipse at 75% 45%, var(--color-brand-glow), var(--color-brand) 42%, var(--color-brand-dark) 82%); border-radius:28px 28px 48px 28px; }
+.dentora-home .home-feature .hero-copy { color:var(--color-on-dark); padding:clamp(20px,2.4vw,36px); }
+.dentora-home .home-feature .hero-copy h1 { font-size:clamp(32px,3.8vw,60px); color:var(--color-on-dark); line-height:1.35; margin-block:12px 16px; }
+.dentora-home .home-feature .hero-copy h1 span { color:var(--color-accent); }
+.dentora-home .home-feature .hero-eyebrow,.dentora-home .home-feature .hero-copy p { color:var(--color-on-dark-muted); }
+.dentora-home .home-feature .hero-copy p { font-size:15px; }
+.home-feature .hero-actions .store-button { background:var(--color-accent);color:var(--color-brand-dark); }
+.home-feature .hero-actions .store-button:hover { background:var(--color-accent-hover); }
+.home-feature .hero-actions .hero-secondary { color:var(--color-on-dark);border-color:var(--color-dark-border); }
+.home-feature .hero-actions .hero-secondary:hover { background:color-mix(in srgb, white 12%, transparent); }
+.home-feature .hero-slide-nav { color:var(--color-on-dark);margin-top:12px; }
+.home-feature .hero-slide-nav button { border-color:var(--color-dark-border); }
+.home-feature .hero-slide-nav button:hover { color:var(--color-accent); }
+.dentora-home .home-feature .store-hero .implant,.home-feature .hero-chair { min-height:100%; border-radius:80px 0 0 24px; background:var(--color-section); }
+.home-feature .hero-visual > img { object-position:center; }
+.home-feature .part-labels { font-size:11px; }
+.home-feature .part-labels span { right:58%; }
+.home-feature .part-labels span:nth-child(2) { right:auto;left:55%; }
+.hero-promos { display:grid;grid-template-rows:1fr 1fr;gap:12px;min-width:0; }
+.hero-promo { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:8px; padding:clamp(12px,1.6vw,24px);border:1px solid var(--color-border);border-radius:24px 24px 40px 24px; overflow:hidden; }
+.hero-promo-offer { background:linear-gradient(145deg,var(--color-accent-soft),var(--color-accent)); }
+.hero-promo-clinic { background:linear-gradient(145deg,var(--color-inset),var(--color-section-strong)); }
+.promo-label { display:inline-block;color:var(--color-accent-ink);font-weight:800;font-size:13px;background:var(--color-accent);padding:2px 8px;border-radius:8px; }
+.hero-promo h2 { font-size:clamp(17px,1.65vw,25px);font-weight:850;line-height:1.5;margin:6px 0; }
+.hero-promo p { font-size:13px;color:var(--color-muted); }
+.hero-promo .promo-price { color:var(--color-text);font-weight:800; }
+.hero-promo .hero-secondary { background:var(--color-surface);font-size:12px;min-height:44px;margin-top:10px;padding:6px 10px; }
+.hero-promo .product-image { border-radius:16px;aspect-ratio:1;max-height:160px; mix-blend-mode:multiply; background:transparent; min-width:0; }
+.dentora-home .category-grid { grid-template-columns:repeat(6,minmax(0,1fr));gap:12px; }
+.dentora-home .category-card { background:var(--color-surface); }
+.dentora-home .category-photo { background:var(--color-section); }
+.dentora-home .category-photo img { object-fit:contain; }
+.dentora-home .offers-panel { background:var(--color-section);color:var(--color-text);border:1px solid var(--color-section-strong); }
+.dentora-home .offers-intro .section-link { color:var(--color-brand);margin-inline-end:0; }
+.dentora-home .offers-panel::after { display:none; }
+.dentora-home .home-ai { background:linear-gradient(120deg,var(--color-brand-dark),var(--color-brand)); }
+.dentora-home .offer-products { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.home-feature .implant-tools { max-width:100%; gap:0; }
+.home-feature .implant-tools button { width:32px; }
+.home-feature .implant-tools .assemble { width:88px;font-size:11px; }
+.product-detail-page { padding-block:24px 56px; }
+.detail-top { display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:20px;align-items:start; }
+.detail-top .gallery-stage { background:var(--color-section); border-radius:24px; }
+.gallery-stage .implant { height:100%;min-height:0;aspect-ratio:auto; }
+.gallery-model { position:absolute;z-index:5;inset-block-start:12px;inset-inline-start:12px;display:flex;align-items:center;gap:8px;background:var(--color-surface);padding:8px 14px;min-height:44px;border-radius:14px;color:var(--color-brand);box-shadow:var(--shadow-card);font-weight:700; }
+.gallery-thumb { min-height:44px; }
+.detail-buy-panel { background:var(--color-surface);padding:clamp(20px,3vw,36px);border:1px solid var(--color-border);border-radius:24px; }
+.detail-buy-panel h1 { font-size:clamp(26px,3vw,42px);line-height:1.45;font-weight:900;margin-top:10px; }
+.detail-rating { display:flex;align-items:center;gap:8px;font-weight:800;color:var(--color-rating-ink);margin:12px 0; }
+.detail-rating svg,.rating-stars,.review-author span svg { color:var(--color-rating); }
+.detail-rating span { font-size:13px;color:var(--color-muted);font-weight:500; }
+.detail-category { display:inline-block;background:var(--color-section);color:var(--color-brand);padding:4px 12px;border-radius:12px;font-size:13px; }
+.detail-price { padding-top:16px;margin-top:20px;border-top:1px solid var(--color-border);font-size:clamp(24px,3.4vw,36px);font-weight:900;color:var(--color-brand); }
+.detail-purchase { display:grid;gap:12px;margin-top:20px; }
+.detail-purchase .purchase-quantity { width:fit-content;border-radius:12px; }
+.detail-purchase-action .store-button { width:100%;min-inline-size:0;min-height:52px;border-radius:12px; }
+.mobile-total { display:none; }
+.detail-meta { background:var(--color-accent-soft);color:var(--color-accent-ink); }
+.detail-tabs { display:flex;margin-top:32px;gap:8px; padding:8px;background:var(--color-section);border-radius:16px; }
+.detail-tabs a { flex:1;text-align:center;padding:12px 4px;min-height:44px;font-weight:750;border-radius:10px;color:var(--color-brand); }
+.detail-tabs a:hover,.detail-tabs a:focus-visible { background:var(--color-surface); }
+.detail-overview { padding:24px 4px; }
+.detail-overview h2 { margin-bottom:8px; }
+.product-detail-page [id] { scroll-margin-top:100px; }
+.review-redesign { padding:clamp(16px,2.5vw,32px);border:1px solid var(--color-border);border-radius:24px;background:var(--color-surface); }
+.review-redesign .review-top { flex-wrap:wrap;gap:10px; }
+.review-redesign .review-ai-button { background:var(--color-accent-soft);color:var(--color-accent-ink);margin:0; }
+.review-redesign .review-ai-button svg { color:var(--color-accent-ink); }
+.review-insight { padding:16px;margin:18px 0;background:var(--color-section);border-radius:18px; }
+.review-insight > h3 { display:flex;align-items:center;gap:8px;font-weight:800;color:var(--color-brand); }
+.review-insight .review-columns { margin-top:12px; }
+.review-body { display:grid;grid-template-columns:minmax(180px,.5fr) minmax(0,1fr);gap:24px;margin-top:24px; }
+.review-distribution { display:flex;flex-direction:column;align-items:center;gap:8px;align-self:start;padding:20px;background:var(--color-inset);border-radius:18px; }
+.review-distribution > strong { color:var(--color-brand);font-size:44px;font-weight:900;line-height:1.2; }
+.rating-stars { display:flex;gap:4px;font-size:21px; }
+.rating-bar { display:grid;grid-template-columns:50px minmax(0,1fr) 24px;align-items:center;gap:8px;width:100%;font-size:12px; }
+.rating-bar meter { width:100%;height:12px;accent-color:var(--color-brand); }
+.rating-bar meter::-webkit-meter-optimum-value { background:var(--color-brand);border-radius:8px; }
+.review-sort { display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13px; }
+.review-sort select { border:1px solid var(--color-border);border-radius:10px;padding:8px;min-height:44px; }
+.review-redesign .review-quote { border:1px solid var(--color-border);border-radius:14px;padding:14px;margin:12px 0; }
+.review-author { display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap; }
+.review-author > span { margin-inline-start:auto; }
+.review-quote blockquote { margin-top:8px;line-height:1.9; }
+.compact .review-distribution { margin:12px 0;padding:12px; }
+.compact .review-distribution > strong { font-size:26px; }
+.account-layout { min-height:100dvh;background:var(--color-inset); }
+.account-header { display:flex;align-items:center;justify-content:space-between;padding-block:16px; }
+.account-brand { font-size:32px;font-weight:900;color:var(--color-text); }
+.account-layout .account-page { padding-block:16px 48px; }
+.account-layout .login-shell { grid-template-columns:1fr 1fr;max-width:1180px;min-height:550px;border-radius:28px; }
+.account-layout .login-visual { grid-column:2;grid-row:1; }
+.account-layout .login-content { grid-column:1;grid-row:1;gap:16px;padding:clamp(24px,4.2vw,64px); }
+.account-layout .login-content h1 { font-size:clamp(28px,3.2vw,42px);color:var(--color-text); }
+.account-layout .login-content form { gap:10px; }
+.account-layout .login-content form .store-button { width:100%; min-height:52px;border-radius:12px; }
+.account-layout .login-visual > div { background:color-mix(in srgb, var(--color-brand-dark) 87%, transparent);color:var(--color-on-dark);inset:auto 20px 20px; }
+.account-layout .login-visual img { object-position:30% center; }
+.account-layout .phone-wrap input { width:100%; }
+.otp-wrap { position:relative; }
+.otp-cells { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px; }
+.otp-cells span { display:grid;place-items:center;aspect-ratio:1;background:var(--color-inset);border:1px solid var(--color-border-control);border-radius:10px;font-size:clamp(18px,2.3vw,24px);font-weight:800; }
+.otp-wrap:focus-within .otp-cells [data-current=true] { border-color:var(--color-brand);background:var(--color-section); }
+.otp-wrap .otp-native { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text; }
+.otp-wrap:has(.otp-native:focus-visible) { outline:2px solid var(--color-brand);outline-offset:3px;border-radius:12px; }
+.login-content small { display:block;background:var(--color-accent-soft);padding:12px;border-radius:12px;color:var(--color-accent-ink); }
+.profile-dashboard { display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:24px;align-items:start; }
+.profile-sidebar { display:grid;gap:8px;padding:16px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px; }
+.profile-person { display:flex;gap:10px;align-items:center;padding:8px 0 16px;border-bottom:1px solid var(--color-border);color:var(--color-brand); }
+.profile-person p { font-size:13px;color:var(--color-muted); }
+.profile-sidebar a,.profile-sidebar button { display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:44px;border-radius:12px; }
+.profile-sidebar a[aria-current=page],.profile-sidebar a:hover { background:var(--color-section);color:var(--color-brand);font-weight:750; }
+.profile-sidebar .profile-logout { color:var(--color-error);border-top:1px solid var(--color-border); }
+.profile-main { display:grid;gap:16px;min-width:0; }
+.profile-welcome { min-height:150px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;display:flex;align-items:center;background:var(--color-section); }
+.profile-welcome img { z-index:0;mask-image:linear-gradient(to right,#000 20%,transparent 65%);object-position:left center; }
+.profile-welcome > div { position:relative;z-index:1;padding:24px;max-width:65%; }
+.profile-welcome h2 { font-size:clamp(22px,2.5vw,32px);font-weight:850; }
+.profile-quick { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.profile-quick a { display:flex;align-items:center;gap:10px;padding:16px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;color:var(--color-brand); }
+.profile-quick a > div { flex:1;min-width:0; }
+.profile-quick a p { color:var(--color-muted); }
+.profile-panels { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px; }
+.profile-panels section { background:var(--color-surface);border:1px solid var(--color-border);border-radius:20px;padding:20px;min-width:0; }
+.profile-panels h2 { font-size:18px;font-weight:850; }
+.profile-empty { display:grid;justify-items:center;gap:12px;padding:24px 0;color:var(--color-muted);text-align:center; }
+.profile-empty svg { color:var(--color-brand); }
+.profile-info p { text-align:right;font-size:22px;font-weight:800;margin:12px 0; }
+.profile-info small { display:block;color:var(--color-muted);font-size:12px;margin-top:12px; }
+.profile-recent li a { display:flex;justify-content:space-between;padding:12px 0;overflow-wrap:anywhere; }
+@media (max-width:1050px) {
+  .home-feature { grid-template-columns:1fr; }
+  .hero-promos { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr; }
+  .hero-promo { min-height:160px; }
+  .hero-promo .product-image { max-height:150px; }
+  .dentora-home .home-feature .store-hero { min-height:340px; }
+}
+@media (max-width:767px) {
+  .dentora-home .home-feature .store-hero { grid-template-columns:1fr;min-height:0; }
+  .dentora-home .home-feature .hero-copy { padding:24px; }
+  .dentora-home .home-feature .hero-copy h1 { font-size:36px; }
+  .dentora-home .home-feature .store-hero .implant,.home-feature .hero-chair { min-height:290px;border-radius:36px 36px 0 0; }
+  .hero-promos { gap:8px; }
+  .hero-promo { grid-template-columns:1fr;gap:8px;padding:12px; }
+  .hero-promo .product-image { grid-row:1;max-height:105px; }
+  .hero-promo h2 { font-size:16px; }
+  .hero-promo .hero-secondary { font-size:11px; }
+  .dentora-home .offer-products { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-top { grid-template-columns:1fr;gap:16px; }
+  .detail-buy-panel { padding:16px; }
+  .product-detail-page { padding-bottom:112px; }
+  .detail-purchase-action { position:fixed;inset-inline:0;bottom:calc(68px + env(safe-area-inset-bottom));z-index:48;display:flex;align-items:center;gap:12px;background:var(--color-surface);border-top:1px solid var(--color-border);padding:10px 16px; }
+  .detail-purchase-action .store-button { flex:1;min-width:0; }
+  .mobile-total { display:block;font-weight:800;color:var(--color-brand);font-size:14px; }
+  .detail-tabs { gap:4px; font-size:13px; }
+  .review-body { grid-template-columns:1fr;gap:12px; }
+  .review-redesign .review-ai-button { width:100%; }
+  .account-layout .login-shell { grid-template-columns:1fr;min-height:0; }
+  .account-layout .login-visual { display:none; }
+  .account-layout .login-content { grid-column:1;grid-row:1;padding:24px; }
+  .profile-dashboard { grid-template-columns:1fr;gap:12px; }
+  .profile-sidebar { grid-template-columns:repeat(2,minmax(0,1fr));gap:4px; }
+  .profile-person { grid-column:1/-1; }
+  .profile-sidebar a,.profile-sidebar button { font-size:13px; }
+  .profile-quick { grid-template-columns:1fr; }
+  .profile-panels { grid-template-columns:1fr; }
+  .profile-welcome > div { max-width:85%; }
+}
+@media (prefers-reduced-motion:reduce) { .home-feature *, .detail-top *, .profile-dashboard * { scroll-behavior:auto;transition:none; } }
+
+.local-review-form { display:grid;gap:12px;padding:16px;margin:16px 0;background:var(--color-inset);border-radius:16px; }
+.local-review-form label { display:grid;gap:6px;font-weight:700; }
+.local-review-form :is(select,textarea) { padding:12px;background:var(--color-surface);border:1px solid var(--color-border-control);border-radius:12px;min-height:44px; }
+.local-review-form textarea { min-height:100px;resize:vertical; }
+.local-review-form small { color:var(--color-muted); }
+.local-review-form .store-button { justify-self:start; }
+
+.dentora-home .home-feature .store-hero .implant:not([data-live="true"]) { background:var(--color-brand-dark); }
+
+/* Live filtering, shared between desktop sidebar and mobile drawer. */
+.shop-categories button:hover,.active-filters button:hover { border-color:var(--color-brand); }
+.shop-filters .offers-filter { display:flex;align-items:center;gap:8px;min-height:44px; }
+.shop-filters .offers-filter input { width:18px;height:18px;accent-color:var(--color-brand);padding:0; }
+.filter-reset { color:var(--color-brand);font-weight:700;min-height:44px;text-align:start; }
+.filter-reset:hover { text-decoration:underline; }
+.filter-count { display:grid;place-items:center;min-width:24px;height:24px;padding-inline:5px;border-radius:100px;background:var(--color-accent);color:var(--color-text); }
+.mobile-filter-footer { position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;background:var(--color-background);border-top:1px solid var(--color-border); }
+.mobile-filter-footer span { font-weight:750;color:var(--color-brand); }
+.filter-sheet { scroll-padding-block-end:80px; }
+
+/* Single focus boundary: wrapped text fields never draw a second inner ring. */
+:is(.field-frame,.search-field,.live-search-form,.smart-composer form,.editorial-search):focus-within {
+  border-color:var(--color-brand);
+}
+:is(.field-frame,.search-field,.live-search-form,.smart-composer form,.editorial-search):has(> input:focus-visible) {
+  outline:2px solid var(--color-brand);
+  outline-offset:3px;
+}
+:is(.field-frame,.search-field,.live-search-form,.smart-composer form,.editorial-search,.otp-wrap) > input:focus-visible {
+  outline:none;
+  box-shadow:none;
+}
+:is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),textarea,select):focus {
+  border-color:var(--color-brand);
+}
+:is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),textarea,select):focus-visible {
+  outline-offset:3px;
+}
+:is(input,select,textarea)[aria-invalid=true] { border-color:var(--color-error); }
+.field-frame:has(> input[aria-invalid=true]) { border-color:var(--color-error); }
+.field-frame:has(> input[aria-invalid=true]:focus-visible) { outline-color:var(--color-error); }
+.otp-wrap:has(.otp-native[aria-invalid=true]) .otp-cells span { border-color:var(--color-error); }
+.otp-wrap:has(.otp-native[aria-invalid=true]:focus-visible) { outline-color:var(--color-error); }
+/* Brand-colored controls on pale surfaces; champagne rings on dark hero and AI copy. */
+.home-feature .hero-copy :focus-visible,.home-ai-copy :focus-visible,.smart-chat-header :focus-visible,.unit-copy :focus-visible { outline-color:var(--color-accent); }
+.dentora-home .offers-intro :focus-visible { outline-color:var(--color-brand); }
+
+/* The whole implant assembly must stay visible inside the sculpted panel. */
+.implant:not([data-live="true"]) > img { object-fit:contain; object-position:center; }
+.home-feature .store-hero .implant:not([data-live="true"]) > img { object-fit:contain; }
+.filter-sheet .filter-heading { display:none; }
+
+/* Final navigation polish: stable layout and contextual active states. */
+.nav-inner > a[aria-current] {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.mobile-nav a[aria-current] {
+  color: var(--color-brand);
+  background: var(--color-section);
+  border-radius: var(--radius-control);
+  font-weight: 750;
+}
+.mobile-nav a[aria-current] > svg {
+  color: var(--color-brand);
+  filter: drop-shadow(0 1px 0 var(--color-accent));
+}
+@media (max-width: 359px) {
+  .store-header .header-top { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .store-header .dentora-logo { gap: 4px; }
+  .store-header .dentora-logo strong { font-size: 21px; }
+  .store-header .logo-mark { width: 30px; height: 40px; }
+  .store-header .logo-mark svg { width: 28px; height: 28px; }
+  .store-header .header-actions { gap: 2px; }
+  .store-header .account-link { width: 44px; }
+}

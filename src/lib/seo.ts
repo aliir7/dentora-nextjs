@@ -23,7 +23,7 @@ export function publicPage(
   path: string,
   title: string,
   description: string,
-  image = '/images/editorial-clinic.webp',
+  image = '/images/editorial-clinic-plum.webp',
   article = false,
 ): Metadata {
   if (!origin) return { title, description };

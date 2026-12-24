@@ -28,7 +28,7 @@
 }
 .save-button[aria-pressed='true'] {
   background: var(--color-brand);
-  color: white;
+  color: var(--color-on-dark);
   border-color: var(--color-brand);
 }
 .gallery-stage {
@@ -36,7 +36,7 @@
   aspect-ratio: 1.15;
   overflow: hidden;
   border-radius: 26px;
-  background: #e9ebef;
+  background: var(--color-inset);
 }
 .gallery-image {
   transition: transform 300ms var(--ease-standard);
@@ -49,7 +49,7 @@
 .gallery-thumb {
   width: 100px;
   padding: 4px;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   font-size: 12px;
@@ -64,7 +64,7 @@
   aspect-ratio: 1.5;
   border-radius: 8px;
   overflow: hidden;
-  background: #e9ebef;
+  background: var(--color-inset);
   margin-block-end: 4px;
 }
 .purchase-quantity {
@@ -86,7 +86,7 @@
   color: var(--color-brand);
 }
 .commerce-panel {
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 24px;
   padding: clamp(16px, 3vw, 26px);
@@ -127,7 +127,7 @@
   min-height: 215px;
   text-align: center;
   gap: 15px;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-brand);
   border-radius: 24px;
@@ -195,7 +195,7 @@
   padding: 8px;
   flex: 1;
   min-width: 0;
-  background: white;
+  background: var(--color-surface);
 }
 .amount-list {
   display: grid;

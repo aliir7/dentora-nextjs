@@ -32,7 +32,7 @@ export default function About() {
           </div>
           <div className="about-photo">
             <Image
-              src="/images/editorial-clinic.webp"
+              src="/images/editorial-clinic-plum.webp"
               alt="فضای نمایش تجهیزات دندان‌پزشکی و یونیت"
               fill
               priority
@@ -80,7 +80,7 @@ export default function About() {
               تجربه بصری متفاوت است.
             </p>
           </div>
-          <Link href="/magazine" className="store-button peach-button">
+          <Link href="/magazine" className="store-button accent-button">
             مجله دنتورا <PiArrowLeft />
           </Link>
         </section>

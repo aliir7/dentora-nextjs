@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 const tones = {
   neutral: 'bg-panel text-primary',
-  accent: 'bg-peach text-ink',
+  accent: 'bg-highlight text-ink',
   success: 'bg-positive-bg text-positive',
   warning: 'bg-caution-bg text-caution',
   error: 'bg-negative-bg text-negative',

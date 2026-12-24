@@ -14,11 +14,12 @@ const capabilities = [
 ];
 
 const colors = [
-  { name: 'سرمه‌ای جوهری', value: '#303B63', fg: '#FFFFFF' },
-  { name: 'هلویی', value: '#F3B89D', fg: '#202638' },
-  { name: 'آبی خاکستری', value: '#E9EDF7', fg: '#202638' },
-  { name: 'سفید صدفی', value: '#F8F8FB', fg: '#202638' },
-  { name: 'ذغالی سرمه‌ای', value: '#202638', fg: '#FFFFFF' },
+  { name: 'آلویی تیره', token: 'brand-dark', value: '#35253C', fg: 'on-dark' },
+  { name: 'آلویی', token: 'brand', value: '#704369', fg: 'on-dark' },
+  { name: 'شامپاینی', token: 'accent', value: '#F3CD9A', fg: 'text' },
+  { name: 'یاسی ملایم', token: 'section', value: '#F1E8F0', fg: 'text' },
+  { name: 'سفید گرم', token: 'background', value: '#FBF8F5', fg: 'text' },
+  { name: 'متن اصلی', token: 'text', value: '#302737', fg: 'on-dark' },
 ];
 
 export default function FoundationPage() {
@@ -64,12 +65,12 @@ export default function FoundationPage() {
           </section>
           <section id="colors" aria-labelledby="colors-title" className="mt-12">
             <SectionHeading id="colors-title" title="پالت رنگی" />
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {colors.map((color) => (
                 <div
                   key={color.value}
                   className="min-h-28 rounded-dentora-card border border-line p-4"
-                  style={{ backgroundColor: color.value, color: color.fg }}
+                  style={{ backgroundColor: `var(--color-${color.token})`, color: `var(--color-${color.fg})` }}
                 >
                   <p className="font-bold">{color.name}</p>
                   <p dir="ltr" className="mt-2 text-start font-mono text-xs">
