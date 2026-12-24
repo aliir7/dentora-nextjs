@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { Group, MathUtils } from 'three';
 import { ceramic, thread, turned } from './model';
+import { sceneColor } from '../storefront/scene-color';
 
 type Props = {
   angle: MotionValue<number>;
@@ -133,24 +134,25 @@ function Assembly({
       requestAnimationFrame(onReady);
     }
   });
-  const metal = { color: '#aeb8c9', specular: '#ffffff', shininess: 95 };
+  const stage = useMemo(() => ({accent: sceneColor('accent'), soft: sceneColor('section'), plum: sceneColor('brand')}), []);
+  const metal = { color: '#b5b4b8', specular: '#ffffff', shininess: 95 };
   return (
     <>
-      <hemisphereLight intensity={1.4} color="#fffaff" groundColor="#d0a792" />
+      <hemisphereLight intensity={1.4} color="#fffaff" groundColor={stage.plum} />
       <directionalLight position={[4, 5, 4]} intensity={1.6} />
       <directionalLight
         position={[-5, 2, 4]}
         intensity={0.85}
-        color="#f0f5ff"
+        color={stage.soft}
       />
       <directionalLight
         position={[-3, 2, -3]}
         intensity={2.2}
-        color="#e2ecff"
+        color="#fff3e5"
       />
       <mesh position={[0, -2.37, 0]} rotation-x={0.14}>
         <cylinderGeometry args={[1.42, 1.46, 0.19, 64]} />
-        <meshPhongMaterial color="#edb797" shininess={22} />
+        <meshPhongMaterial color={stage.accent} shininess={22} />
       </mesh>
       <group
         rotation-z={-0.18}

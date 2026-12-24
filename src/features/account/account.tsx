@@ -45,7 +45,7 @@ export function LoginForm() {
     <section className="login-shell">
       <div className="login-visual">
         <Image
-          src="/images/editorial-clinic.webp"
+          src="/images/editorial-clinic-plum.webp"
           alt="مطب مجهز دندان‌پزشکی"
           fill
           sizes="(max-width:767px) 100vw, 45vw"
@@ -193,7 +193,7 @@ export function Profile() {
       </aside>
       <div className="profile-main">
         <h1 className="title-section">حساب کاربری من</h1>
-        <div className="profile-welcome"><div><h2>به دنتورا خوش آمدید</h2><p>سفارش‌ها و انتخاب‌های خود را مدیریت کنید.</p></div><Image src="/images/editorial-clinic.webp" alt="" fill loading="eager" sizes="(max-width:767px) 100vw, 65vw" className="object-cover" /></div>
+        <div className="profile-welcome"><div><h2>به دنتورا خوش آمدید</h2><p>سفارش‌ها و انتخاب‌های خود را مدیریت کنید.</p></div><Image src="/images/editorial-clinic-plum.webp" alt="" fill loading="eager" sizes="(max-width:767px) 100vw, 65vw" className="object-cover" /></div>
         <div className="profile-quick">{links.map(({href,Icon,name,count}) => <Link key={href} href={href}><Icon size={28}/><div><strong>{name}</strong><p>{mounted ? count.toLocaleString('fa-IR') : '–'}</p></div><PiArrowLeft /></Link>)}</div>
         <div className="profile-panels">
           <section className="profile-recent"><h2>سفارش‌های اخیر</h2>{mounted && orders.length ? <ul>{orders.slice(0,3).map(o => <li key={o.id}><Link href={'/orders?order='+encodeURIComponent(o.id)}>سفارش {o.id} <PiArrowLeft /></Link></li>)}</ul> : <div className="profile-empty"><PiPackage size={44}/><strong>هنوز سفارشی ثبت نکرده‌اید.</strong><Link href="/shop" className="store-button">مشاهده فروشگاه</Link></div>}</section>

@@ -222,7 +222,7 @@ export function Stories() {
               <Link
                 onClick={() => setActive(null)}
                 href={story.href}
-                className="store-button peach-button"
+                className="store-button accent-button"
               >
                 {story.name === 'آموزش' ? 'مطالعهٔ مجله' : 'مشاهده محصولات'}{' '}
                 <PiArrowLeft />

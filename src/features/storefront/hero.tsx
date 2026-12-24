@@ -81,11 +81,11 @@ export function StoreHero() {
         </div>
       </div>
       {slide === 0 ? (
-        <ImplantViewer posterSrc="/images/implant-hero-blue.webp" />
+        <ImplantViewer posterSrc="/images/implant-hero-plum.webp" />
       ) : (
         <div className="hero-visual hero-chair">
           <Image
-            src="/images/showroom.webp"
+            src="/images/showroom-plum.webp"
             alt="یونیت دندان‌پزشکی در استودیو"
             fill
             sizes="(max-width:767px) 100vw, 54vw"

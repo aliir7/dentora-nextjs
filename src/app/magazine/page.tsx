@@ -57,7 +57,7 @@ export default async function Magazine({
               <ArticleMeta article={featured} />
               <h2>{featured.title}</h2>
               <p>{featured.description}</p>
-              <Link className="store-button peach-button" href={'/magazine/' + featured.slug}>
+              <Link className="store-button accent-button" href={'/magazine/' + featured.slug}>
                 مطالعه مقاله <PiArrowLeft size={20} />
               </Link>
             </div>

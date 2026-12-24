@@ -4,6 +4,7 @@ import { Color, Vector3 } from 'three';
 import type { MotionValue } from 'motion/react';
 import { makeUnit } from './model';
 import { parts } from './config';
+import { sceneColor } from '../storefront/scene-color';
 
 type Props = {
   color: string;
@@ -24,17 +25,23 @@ const finishes = {
   glass: { color: '#0d1b32', shininess: 86, specular: '#626c81' },
   copper: { color: '#f9ba9b', emissive: '#c57652', shininess: 34 },
   screen: { color: '#86e9ea', emissive: '#6be1ed' },
-  plinth: { color: '#242d46', shininess: 12, specular: '#626c81' },
+  plinth: { color: '#777177', shininess: 12, specular: '#777177' },
 };
 const centre = new Vector3(0, 1.88, 0);
 const points = parts.map((part) => new Vector3(...part.point));
 
 // Analytic contact shadows on the turntable avoid a shadow-map pass for each camera move.
 function Floor() {
+  const uniforms = useMemo(() => ({
+    stageColor: { value: new Color(sceneColor('brand-dark')) },
+    edgeColor: { value: new Color(sceneColor('brand-deep')) },
+    accentColor: { value: new Color(sceneColor('accent')) },
+  }), []);
   return (
     <mesh position={[0, -0.033, 0]} rotation-x={-Math.PI / 2}>
       <circleGeometry args={[2.399, 96]} />
       <shaderMaterial
+        uniforms={uniforms}
         vertexShader={`
       varying vec2 coord;
       void main(){
@@ -43,6 +50,9 @@ function Floor() {
       }
     `}
         fragmentShader={`
+      uniform vec3 stageColor;
+      uniform vec3 edgeColor;
+      uniform vec3 accentColor;
       varying vec2 coord;
       void main(){
         vec2 d = max(abs(coord)-vec2(1.13,.46),0.);
@@ -50,8 +60,8 @@ function Floor() {
         float foot = distance(coord,vec2(.12,-1.13));
         ao += .62 * (1.-smoothstep(.15,.43,foot));
         float edge = smoothstep(1.4,2.4,length(coord));
-        vec3 base = mix(vec3(.101,.126,.196),vec3(.039,.052,.09),edge);
-        base += vec3(.08,.034,.017)*smoothstep(.5,2.5,coord.y-coord.x*.32);
+        vec3 base = mix(stageColor,edgeColor,edge);
+        base += accentColor*.08*smoothstep(.5,2.5,coord.y-coord.x*.32);
         gl_FragColor=vec4(base*(1.-min(ao,.92)),1.);
         #include <colorspace_fragment>
       }
@@ -74,6 +84,7 @@ function Studio({
   onFail,
 }: Props) {
   const unit = useMemo(() => makeUnit(), []);
+  const stage = useMemo(() => ({accent: sceneColor('accent'), soft: sceneColor('section'), plum: sceneColor('brand-dark'), glow: sceneColor('brand-glow')}), []);
   const { invalidate, gl } = useThree();
   const current = useRef({
     angle: 0.53,
@@ -148,17 +159,17 @@ function Studio({
   return (
     <>
       <Floor />
-      <hemisphereLight color="#e1edff" groundColor="#625368" intensity={1.23} />
+      <hemisphereLight color={stage.soft} groundColor={stage.glow} intensity={1.23} />
       <directionalLight position={[4, 6, 3]} intensity={2.2} color="#fff4e8" />
       <directionalLight
         position={[-3, 2, -3]}
         intensity={2.2}
-        color="#ffb797"
+        color={stage.accent}
       />
       <directionalLight
         position={[-4, 3, 2]}
         intensity={1.18}
-        color="#b4dbff"
+        color={stage.soft}
       />
       {light && (
         <pointLight
@@ -184,7 +195,7 @@ function Studio({
               emissiveIntensity={1.7}
             />
           ) : (
-            <meshPhongMaterial {...finishes[finish]} />
+            <meshPhongMaterial {...finishes[finish]} color={finish === 'plinth' ? stage.plum : finishes[finish].color} />
           )}
         </mesh>
       ))}

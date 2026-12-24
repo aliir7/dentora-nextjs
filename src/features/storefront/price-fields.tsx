@@ -1,5 +1,5 @@
 'use client';
-import { useState, useId } from 'react';
+import { useId } from 'react';
 import { priceBound, priceRangeError } from './price-range';
 
 const priceStops = [
@@ -19,17 +19,19 @@ const presets = [
   ['بیش از ۵۰ میلیون', '50000001', ''],
 ];
 
-function formatted(raw: string) {
+export function formattedPrice(raw: string) {
   const amount = priceBound(raw);
   return amount !== undefined && Number.isFinite(amount)
     ? amount.toLocaleString('fa-IR')
     : raw;
 }
 
-export function PriceFields({ initialMin = '', initialMax = '' }) {
+export function PriceFields({ min, max, onChange }: {
+  min: string;
+  max: string;
+  onChange: (range: {min: string; max: string}, immediate?: boolean) => void;
+}) {
   const messageId = useId();
-  const [min, setMin] = useState(formatted(initialMin));
-  const [max, setMax] = useState(formatted(initialMax));
   const error = priceRangeError(priceBound(min), priceBound(max));
   return (
     <fieldset className="price-fields">
@@ -42,8 +44,8 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
             dir="ltr"
             inputMode="numeric"
             value={min}
-            onChange={(event) => setMin(event.target.value)}
-            onBlur={() => setMin(formatted(min))}
+            onChange={(event) => onChange({min: event.target.value, max})}
+            onBlur={() => onChange({min: formattedPrice(min), max}, true)}
             aria-invalid={Boolean(error)}
             aria-describedby={messageId}
           />
@@ -55,8 +57,8 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
             dir="ltr"
             inputMode="numeric"
             value={max}
-            onChange={(event) => setMax(event.target.value)}
-            onBlur={() => setMax(formatted(max))}
+            onChange={(event) => onChange({min, max: event.target.value})}
+            onBlur={() => onChange({min, max: formattedPrice(max)}, true)}
             ref={(input) => {
               input?.setCustomValidity(error);
             }}
@@ -73,12 +75,13 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
             min={0}
             max={priceStops.length - 1}
             value={closest(priceBound(min) || 0)}
-            aria-valuetext={formatted(min) || 'بدون حداقل'}
+            aria-valuetext={formattedPrice(min) || 'بدون حداقل'}
             onChange={(e) => {
               const amount = priceStops[Number(e.target.value)];
-              setMin(amount ? formatted(String(amount)) : '');
-              if (max && amount > Number(priceBound(max)))
-                setMax(formatted(String(amount)));
+              onChange({
+                min: amount ? formattedPrice(String(amount)) : '',
+                max: max && (Number.isNaN(priceBound(max)) || amount > Number(priceBound(max))) ? formattedPrice(String(amount)) : max,
+              }, true);
             }}
           />
         </label>
@@ -89,18 +92,14 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
             min={0}
             max={priceStops.length - 1}
             value={max ? closest(priceBound(max) || 0) : priceStops.length - 1}
-            aria-valuetext={formatted(max) || 'بدون حداکثر'}
+            aria-valuetext={formattedPrice(max) || 'بدون حداکثر'}
             onChange={(e) => {
               const i = Number(e.target.value),
                 amount = priceStops[i];
-              setMax(
-                i === priceStops.length - 1 ? '' : formatted(String(amount)),
-              );
-              if (
-                i !== priceStops.length - 1 &&
-                amount < Number(priceBound(min))
-              )
-                setMin(formatted(String(amount)));
+              onChange({
+                max: i === priceStops.length - 1 ? '' : formattedPrice(String(amount)),
+                min: Number.isNaN(priceBound(min)) || (i !== priceStops.length - 1 && amount < Number(priceBound(min))) ? formattedPrice(String(amount)) : min,
+              }, true);
             }}
           />
         </label>
@@ -115,8 +114,7 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
               priceBound(max) === priceBound(high)
             }
             onClick={() => {
-              setMin(formatted(low));
-              setMax(formatted(high));
+              onChange({min: formattedPrice(low), max: formattedPrice(high)}, true);
             }}
           >
             {label}
@@ -126,8 +124,7 @@ export function PriceFields({ initialMin = '', initialMax = '' }) {
           <button
             type="button"
             onClick={() => {
-              setMin('');
-              setMax('');
+              onChange({min: '', max: ''}, true);
             }}
           >
             حذف بازه

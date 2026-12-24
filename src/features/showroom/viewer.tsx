@@ -92,7 +92,7 @@ export function Showroom() {
         aria-hidden={live}
       >
         <Image
-          src="/images/showroom-studio.webp"
+          src="/images/showroom-studio-plum.webp"
           loading="eager"
           fetchPriority="low"
           alt="یونیت دندان‌پزشکی در فضای نمایشگاه"
@@ -139,11 +139,11 @@ export function Showroom() {
         )}
         <div className="unit-actions">
           {mode === 'poster' && (
-            <button className="store-button peach-button" onClick={start}>
+            <button className="store-button accent-button" onClick={start}>
               <PiCube size={19} /> نمایش سه‌بعدی یونیت
             </button>
           )}
-          <Link className={live ? 'store-button peach-button' : 'unit-link'} href="/products/chair">
+          <Link className={live ? 'store-button accent-button' : 'unit-link'} href="/products/chair">
             مشاهده محصول <PiArrowLeft size={18} />
           </Link>
         </div>

@@ -19,7 +19,7 @@ export function Input({ label, description, error, id, icon, className = '', ...
         {label}
       </label>
       <div
-        className={`flex min-h-12 items-center gap-3 rounded-dentora-control border px-3 shadow-[var(--shadow-inset)] ${error ? 'border-negative bg-negative-bg' : 'border-control bg-panel'} focus-within:ring-2 focus-within:ring-primary/40`}
+        className={`field-frame flex min-h-12 items-center gap-3 rounded-dentora-control border px-3 shadow-[var(--shadow-inset)] ${error ? 'border-negative bg-negative-bg' : 'border-control bg-panel'}`}
       >
         {icon && (
           <span aria-hidden="true" className="text-subtle">

@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border-control);
   padding: 4px 12px 4px 4px;
   border-radius: 100px;
@@ -63,14 +63,14 @@
   height: 44px;
   border-radius: 50%;
   background: var(--color-brand);
-  color: white;
+  color: var(--color-on-dark);
 }
 .editorial-feature {
   position: relative;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   background: var(--color-brand);
-  color: white;
+  color: var(--color-on-dark);
   border-radius: 32px;
   overflow: hidden;
   min-height: 360px;
@@ -145,11 +145,11 @@
   border-radius: 100px;
   color: var(--color-brand);
   font-size: 14px;
-  background: white;
+  background: var(--color-surface);
 }
 .editorial-topics a[aria-current='true'] {
   background: var(--color-brand);
-  color: white;
+  color: var(--color-on-dark);
   border-color: var(--color-brand);
 }
 .editorial-topics a:hover:not([aria-current='true']) {
@@ -163,7 +163,7 @@
 .editorial-card {
   border: 1px solid var(--color-border);
   border-radius: 24px;
-  background: white;
+  background: var(--color-surface);
   min-width: 0;
 }
 .editorial-card-link {
@@ -245,7 +245,7 @@
   border: 1px solid var(--color-border);
   border-radius: 20px;
   padding: 20px;
-  background: white;
+  background: var(--color-surface);
 }
 .article-index h2 {
   font-weight: 800;
@@ -309,7 +309,7 @@
 .about-value {
   display: grid;
   gap: 12px;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 24px;
   padding: 24px;
@@ -335,7 +335,7 @@
   border-radius: 32px 32px 56px 32px;
   padding: 36px;
   background: var(--color-brand);
-  color: white;
+  color: var(--color-on-dark);
 }
 .about-manifesto p {
   max-width: 70ch;
@@ -353,7 +353,7 @@
   gap: 12px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: white;
+  background: var(--color-surface);
   padding: 16px;
   color: var(--color-brand);
   font-weight: 700;
@@ -377,7 +377,7 @@
   gap: 14px;
   border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: white;
+  background: var(--color-surface);
   padding: 18px;
   color: var(--color-brand);
 }
@@ -448,7 +448,7 @@
 .contact-faq details {
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: white;
+  background: var(--color-surface);
   padding: 0 20px;
 }
 .contact-faq summary {
@@ -588,7 +588,7 @@
   height: 44px;
   border: 1px solid #ffffff60;
   border-radius: 100%;
-  color: white;
+  color: var(--color-on-dark);
 }
 .dentora-footer :focus-visible {
   outline-color: var(--color-accent);

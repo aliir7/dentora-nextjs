@@ -17,7 +17,7 @@ import './viewer.css';
 const Scene = dynamic(() => import('./scene'), { ssr: false });
 const labels = ['روکش سرامیکی', 'اباتمنت', 'فیکسچر تیتانیومی'];
 type Mode = 'poster' | 'loading' | 'ready' | 'fallback';
-export function ImplantViewer({ posterSrc = '/images/hero.webp', activateOnMount = false }: { posterSrc?: string; activateOnMount?: boolean } = {}) {
+export function ImplantViewer({ posterSrc = '/images/implant-hero-plum.webp', activateOnMount = false }: { posterSrc?: string; activateOnMount?: boolean } = {}) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; angle: number } | null>(null);
   const [mode, setMode] = useState<Mode>('poster');

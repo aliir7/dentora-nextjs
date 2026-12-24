@@ -10,11 +10,11 @@ export function ProductGallery({ index, name, implant = false }: { index: number
   const [detail, setDetail] = useState(false),
     [zoom, setZoom] = useState(false);
   const [threeD, setThreeD] = useState(false);
-  const image = implant ? '/images/implant-gallery.webp' : '/images/product-' + index + '.webp';
+  const image = implant ? '/images/implant-gallery-plum.webp' : '/images/product-' + index + '.webp';
   return (
     <section aria-label="تصاویر محصول">
       <div className="gallery-stage">
-        {threeD ? <ImplantViewer activateOnMount posterSrc="/images/implant-hero-blue.webp" /> : <Image
+        {threeD ? <ImplantViewer activateOnMount posterSrc="/images/implant-hero-plum.webp" /> : <Image
           src={image}
           alt={name}
           loading="eager"
