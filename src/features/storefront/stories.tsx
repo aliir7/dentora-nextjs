@@ -110,7 +110,7 @@ export function Stories() {
           >
             <span className="story-ring">
               <ProductImage
-                src={`/images/story-${i}.webp`}
+                src={`/images/stories/story-${i}.webp`}
                 eager
                 index={s.image}
                 alt=""
@@ -209,10 +209,12 @@ export function Stories() {
               >
                 <div key={story.name} data-direction={direction}>
                   <ProductImage
-                    src={`/images/story-${active}.webp`}
+                    src={`/images/stories/story-${active}.webp`}
                     index={story.image}
                     alt={story.name}
-                    className="rounded-3xl"
+                    eager
+                    sizes="(max-width: 767px) calc(100vw - 32px), 346px"
+                    className="story-preview rounded-3xl"
                   />
                 </div>
               </div>

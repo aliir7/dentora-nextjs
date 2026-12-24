@@ -6,12 +6,14 @@ export function ProductImage({
   eager = false,
   alt,
   className = '',
+  sizes,
 }: {
   index: number;
   src?: string;
   eager?: boolean;
   alt: string;
   className?: string;
+  sizes?: string;
 }) {
   return (
     <div className={`product-image ${className}`}>
@@ -21,9 +23,9 @@ export function ProductImage({
         alt={alt}
         fill
         sizes={
-          className.includes('story-image')
+          sizes ?? (className.includes('story-image')
             ? '86px'
-            : '(max-width: 767px) 48vw, (max-width: 1100px) 26vw, 20vw'
+            : '(max-width: 767px) 48vw, (max-width: 1100px) 26vw, 20vw')
         }
         className="object-contain"
       />

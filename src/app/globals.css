@@ -1144,7 +1144,7 @@ a {
 .nav-inner{min-height:44px;background:var(--color-section);box-shadow:var(--shadow-inset);border-radius:16px}
 .nav-offer{display:flex;align-items:center;gap:8px}
 .story-ring{padding:3px;background:var(--color-surface);box-shadow:0 2px 6px color-mix(in srgb, var(--color-brand) 7%, transparent)}
-.story-image img{object-fit:cover}
+.story-image img,.story-preview img{object-fit:cover}
 .dentora-home .store-section,.dentora-home .offers-panel{margin-block-start:32px}
 .dentora-home .store-section-heading{align-items:center;margin-bottom:16px}
 .dentora-home :is(.store-section-heading h2,.offers-intro h2,.assistant-panel h2){border-inline-start:5px solid var(--color-accent);padding-inline-start:12px;font-size:clamp(23px,2.4vw,36px);line-height:1.55}

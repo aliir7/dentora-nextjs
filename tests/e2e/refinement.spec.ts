@@ -81,3 +81,18 @@ test('product review form, score ordering and account panel', async ({ page }) =
   await page.getByRole('button', { name: 'خروج', exact: true }).click();
   await expect(page).toHaveURL(/login/);
 });
+
+test('opened stories request a sharp full-size image rather than the thumbnail', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const story = page.getByRole('button', { name: 'تازه‌ها', exact: true });
+  await expect(story.locator('img')).toHaveAttribute('sizes', '86px');
+  await story.click();
+  const dialog = page.getByRole('dialog');
+  for (let i = 0; i < 8; i++) {
+    const image = dialog.locator('.story-preview img');
+    await expect(image).toHaveAttribute('sizes', /100vw - 32px/);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 200)).toBe(true);
+    if (i < 7) await dialog.getByRole('button', { name: 'استوری بعدی' }).click();
+  }
+});
