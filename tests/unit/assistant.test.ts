@@ -30,6 +30,13 @@ describe('local assistant', () => {
     expect(answerQuery('سلام امروز هوا چطور است').mode).toBe('clarify');
     expect(answerQuery('برای درمان بیمار چه کنم').mode).toBe('clarify');
   });
+  it('responds conversationally to greetings and thanks without dropping shopping context', () => {
+    const context = answerQuery('مواد مصرفی تا ۲ میلیون').context;
+    expect(answerQuery('سلام!', context).text).toContain('خوش آمدید');
+    expect(answerQuery('ممنونم', context).text).toContain('خواهش می‌کنم');
+    expect(answerQuery('سلام', context).context).toEqual(context);
+    expect(answerQuery('سلام توربین تا ۱۰ میلیون', context).mode).toBe('recommend');
+  });
   it('compares valid products and allows review requests', () => {
     expect(answerQuery('مقایسه توربین و ست آینه').ids).toEqual(['turbine', 'mirror-set']);
     expect(answerQuery('نظرات توربین').mode).toBe('reviews');

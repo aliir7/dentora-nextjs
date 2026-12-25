@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test';
+
+test('compact mobile products, complete second hero, brand rail and footer', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Mobile layout only');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const first = page.locator('.store-hero');
+  await first.getByRole('button', { name: 'اسلاید بعدی' }).click();
+  await expect(first.locator('.hero-chair img')).toHaveCSS('object-fit', 'contain');
+  await expect.poll(() => first.locator('.hero-chair img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const cards = page.locator('.offer-products .product-card');
+  const a = await cards.nth(0).boundingBox(), b = await cards.nth(1).boundingBox();
+  expect(a && b && b.y > a.y + a.height).toBeTruthy();
+  await expect(page.locator('.assistant-preview')).toBeVisible();
+  await expect(page.locator('.embedded-chat')).toBeHidden();
+  await expect(page.locator('.brand-slider-rail')).toBeVisible();
+  await page.locator('.store-footer').scrollIntoViewIfNeeded();
+  await expect(page.locator('.store-footer')).toBeInViewport();
+  await page.goto('/shop');
+  const shop = page.locator('.shop-grid .product-card');
+  const c = await shop.nth(0).boundingBox(), d = await shop.nth(1).boundingBox();
+  expect(c && d && d.y > c.y + c.height).toBeTruthy();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('mobile assistant handoff, greeting, persistence and account navigation', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Mobile navigation only');
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'ناوبری موبایل' });
+  await expect(nav.getByRole('link', { name: 'ورود و ثبت‌نام' })).toHaveAttribute('href', '/login');
+  await page.locator('.assistant-preview input').fill('سلام');
+  await page.locator('.assistant-preview').getByRole('button', { name: 'ارسال پیام' }).click();
+  await expect(page).toHaveURL(/\/assistant/);
+  await expect(page.locator('.smart-turn').last()).toContainText('خوش آمدید');
+  await page.getByRole('textbox', { name: 'پیام به دستیار' }).fill('ممنونم');
+  await page.getByRole('button', { name: 'ارسال پیام' }).click();
+  await expect(page.locator('.smart-turn').last()).toContainText('خواهش می‌کنم');
+  await page.reload();
+  await expect(page.locator('.smart-turn')).toHaveCount(2);
+  await nav.getByRole('link', { name: 'ورود و ثبت‌نام' }).click();
+  await page.getByLabel('شماره موبایل').fill('09123456789');
+  await page.getByRole('button', { name: 'دریافت کد ورود' }).click();
+  await page.getByLabel('کد ورود').fill('123456');
+  await page.getByRole('button', { name: 'تأیید و ورود' }).click();
+  await expect(nav.getByRole('link', { name: 'حساب من' })).toHaveAttribute('href', '/profile');
+  await page.getByRole('button', { name: 'خروج', exact: true }).click();
+  await expect(page).toHaveURL(/\/login/);
+  await page.goto('/');
+  await expect(nav.getByRole('link', { name: 'ورود و ثبت‌نام' })).toHaveAttribute('href', '/login');
+});

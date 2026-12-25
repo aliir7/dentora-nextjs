@@ -10,7 +10,6 @@ import {
   PiSquaresFour,
   PiShoppingBag,
   PiSparkle,
-  PiBookOpen,
   PiHeadset,
   PiArrowLeft,
   PiArrowUp,
@@ -19,7 +18,7 @@ import { SavedLinks } from '@/features/commerce/saved-controls';
 import { CartLink } from './cart-controls';
 import { categories } from './data';
 import { LiveSearch } from './live-search';
-import { CategoryMenu, NavLink, FloatingAssistant } from './navigation';
+import { CategoryMenu, NavLink, FloatingAssistant, MobileAccountLink } from './navigation';
 
 export function Logo() {
   return (
@@ -75,7 +74,7 @@ export function Header() {
           <PiSquaresFour size={24} />
           فروشگاه
         </NavLink>
-        <NavLink href="/assistant">
+        <NavLink href="/assistant" className="mobile-assistant-link">
           <PiSparkle size={24} />
           دستیار خرید
         </NavLink>
@@ -83,10 +82,7 @@ export function Header() {
           <PiShoppingBag size={24} />
           سبد خرید
         </NavLink>
-        <NavLink href="/magazine">
-          <PiBookOpen size={24} />
-          مجله
-        </NavLink>
+        <MobileAccountLink />
       </nav>
       <FloatingAssistant />
     </header>

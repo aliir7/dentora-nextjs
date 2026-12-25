@@ -1,0 +1,129 @@
+/* v1.0.1 — keep the approved plum/champagne tokens and desktop cards. */
+.assistant-preview { display: none; }
+.dentora-home #brands { align-items: center; gap: 20px; }
+.brand-slider { flex: 1; min-width: 0; width: 100%; }
+.brand-slider-rail {
+  display: flex; align-items: center; gap: 16px; overflow-x: auto;
+  scroll-snap-type: x proximity; scrollbar-width: none; padding: 6px 4px;
+}
+.brand-slider-rail::-webkit-scrollbar, .shop-categories::-webkit-scrollbar,
+.dentora-home .category-grid::-webkit-scrollbar { display: none; }
+.brand-slider-rail a {
+  flex: 1 0 145px; min-height: 48px; display: grid; place-items: center;
+  scroll-snap-align: start; font-size: clamp(22px, 2.2vw, 29px); font-weight: 850;
+  color: var(--color-brand); opacity: .76; transition: opacity 160ms ease;
+}
+.brand-slider-rail a:focus-visible, .brand-slider-rail a:active { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .brand-slider-rail a:hover { opacity: 1; } }
+.brand-slider-controls { display: flex; justify-content: center; gap: 4px; }
+.brand-slider-controls button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-brand); border-radius: 12px; }
+.brand-slider-controls button:active { background: var(--color-section); }
+
+.smart-pending { display: grid; gap: 10px; }
+.smart-response > .flex { width: fit-content; max-width: 100%; background: var(--color-section); border-radius: 16px 4px 16px 16px; padding: 12px 14px; }
+.smart-response > .flex p { min-width: 0; overflow-wrap: anywhere; }
+.smart-loading { align-self: start; min-height: 36px; }
+.smart-composer input { font-size: 16px; }
+
+@media (max-width: 767px) {
+  /* Preserve the 3D hero canvas; the second slide keeps the whole photograph. */
+  .dentora-home .home-feature .hero-copy { padding: 20px 20px 12px; }
+  .dentora-home .home-feature .hero-copy h1 { font-size: clamp(27px, 7.7vw, 36px); margin-block: 8px; }
+  .dentora-home .home-feature .hero-copy p { font-size: 14px; line-height: 1.8; margin-block-end: 10px; }
+  .home-feature .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 8px; }
+  .home-feature .hero-actions :is(.store-button, .hero-secondary) {
+    justify-content: center; width: 100%; min-width: 0; min-height: 44px; padding: 8px 6px; font-size: clamp(11px, 3.4vw, 14px); gap: 4px;
+  }
+  .home-feature .hero-actions svg { flex: 0 0 16px; width: 16px; }
+  .home-feature .hero-slide-nav { margin-block-start: 10px; gap: 8px; }
+  .dentora-home .home-feature .store-hero .hero-chair {
+    min-height: 0; height: auto; aspect-ratio: 1.6; border-radius: 24px 24px 0 0;
+  }
+  .dentora-home .home-feature .hero-chair { background: var(--color-brand-dark); }
+  .dentora-home .home-feature .hero-chair img { object-fit: contain; object-position: center; mask-image: none; }
+  .hero-promos { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; }
+  .hero-promo { grid-template-columns: minmax(0, 1fr) minmax(0, .66fr); min-height: 0; padding: 14px; gap: 12px; border-radius: 18px; }
+  .hero-promo .product-image { grid-row: auto; max-height: 142px; width: 100%; }
+  .hero-promo h2 { font-size: 17px; margin-block: 4px; }
+  .hero-promo .hero-secondary { min-height: 44px; font-size: 12px; padding: 6px 10px; margin-top: 6px; }
+
+  .dentora-home .product-grid, .dentora-home .offer-products, .shop-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .product-card, .dentora-home .product-card {
+    display: grid; grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
+    grid-template-rows: auto auto; gap: 8px 12px; padding: 10px; align-items: start;
+  }
+  .product-card .card-media { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
+  .product-card .product-image, .dentora-home .product-card .product-image {
+    min-height: 0; aspect-ratio: 1; border-radius: 10px;
+  }
+  .product-card .discount-tag { top: 4px; inset-inline-start: 4px; white-space: nowrap; font-size: 10px; }
+  .product-card .card-save-actions {
+    position: static; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;
+  }
+  .product-card .save-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--color-border); }
+  .product-card .save-button svg { width: 20px; height: 20px; }
+  .product-card-info { grid-column: 2; grid-row: 1; display: grid; gap: 2px; min-width: 0; }
+  .product-card .product-brand { text-align: right; font-size: 12px; }
+  .product-card .product-name { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+  .product-card .product-rating { font-size: 12px; gap: 3px; }
+  .product-card-buy { grid-column: 2; grid-row: 2; gap: 6px; margin-top: 0; align-self: end; }
+  .product-card-buy > div { min-height: 0; }
+  .product-card-buy .product-price, .dentora-home .product-card-buy .product-price { font-size: clamp(14px, 4vw, 17px); font-variant-numeric: tabular-nums; }
+  .product-card-buy .cart-submit, .dentora-home .product-card-buy .cart-submit { font-size: 12px; min-height: 44px; gap: 5px; padding-inline: 5px; }
+  .dentora-home .offers-panel { padding: 14px; }
+  .shop-categories, .dentora-home .category-grid { scrollbar-width: none; }
+  .shop-categories { padding-block: 12px; }
+  .dentora-home .store-section, .dentora-home .offers-panel, .dentora-home .unit { margin-block-start: 32px; }
+  .dentora-home .store-section-heading { margin-bottom: 16px; }
+  .dentora-home #brands { display: grid; gap: 8px; }
+  .brand-slider-rail a { flex: 0 0 124px; font-size: 23px; }
+
+  /* Homepage preview has no internal scroll area; the full chat owns its own thread. */
+  .dentora-home .home-ai { padding: 16px; gap: 14px; }
+  .home-ai .embedded-chat { display: none; }
+  .home-ai-copy .ai-orb, .home-ai-copy .hero-secondary { display: none; }
+  .home-ai-copy h2 { font-size: 25px; line-height: 1.45; }
+  .home-ai-copy h2 br { display: none; }
+  .home-ai-copy p { font-size: 13px; margin-top: 6px; }
+  .assistant-preview { display: grid; gap: 12px; min-width: 0; padding: 14px; border-radius: 20px; background: var(--color-surface); color: var(--color-text); }
+  .assistant-preview-header { display: flex; align-items: center; gap: 9px; }
+  .assistant-preview-header h3 { font-weight: 800; font-size: 15px; }
+  .assistant-preview-header p { color: var(--color-muted); font-size: 11px; }
+  .assistant-preview-header .smart-icon { flex: 0 0 42px; width: 42px; height: 42px; }
+  .assistant-preview-header > a { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-inline-start: auto; color: var(--color-brand); }
+  .assistant-preview-message { background: var(--color-section); border-radius: 14px 4px 14px 14px; padding: 12px; font-size: 14px; line-height: 1.8; }
+  .assistant-preview-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .assistant-preview-examples a { display: flex; align-items: center; padding: 6px 10px; min-height: 44px; border: 1px solid var(--color-border); border-radius: 12px; font-size: 12px; color: var(--color-brand); }
+  .assistant-preview-form { display: flex; gap: 8px; padding: 6px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-inset); }
+  .assistant-preview-form input { width: 100%; min-width: 0; padding: 6px; background: transparent; font-size: 16px; }
+  .assistant-preview-form button { display: grid; place-items: center; flex: 0 0 44px; min-height: 44px; border-radius: 10px; background: var(--color-brand); color: var(--color-on-dark); }
+  .assistant-preview-form button:disabled { opacity: .45; }
+  .smart-page .smart-heading { margin-block: 8px 14px; }
+  .smart-page .smart-heading h1 { font-size: 25px !important; }
+  .smart-page .smart-chat { display: flex; flex-direction: column; height: clamp(300px, calc(100dvh - 190px - env(safe-area-inset-bottom, 0px)), 720px); }
+  .smart-page .smart-chat-header, .smart-page .smart-composer { flex: 0 0 auto; }
+  .smart-page .smart-thread { flex: 1; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior-y: contain; padding: 12px; }
+  .smart-page .smart-composer { padding: 10px; background: var(--color-surface); }
+  .smart-page .smart-composer input { font-size: 16px; }
+  .smart-page .smart-welcome { padding: 8px 0; gap: 8px; }
+  .smart-page .smart-welcome .smart-icon.large { display: none; }
+  .smart-page .smart-welcome h2 { font-size: 21px; }
+  .smart-page .smart-starters button { min-height: 44px; }
+
+  .mobile-nav { padding-inline: 4px; gap: 2px; }
+  .mobile-nav a { flex: 1; min-width: 0; min-height: 48px; font-size: clamp(10px, 3.05vw, 12px); white-space: nowrap; }
+  .mobile-nav .mobile-assistant-link > svg { background: var(--color-brand); color: var(--color-accent); padding: 4px; border-radius: 10px; width: 30px; height: 30px; }
+  .mobile-nav .mobile-assistant-link[aria-current] > svg { color: var(--color-accent); }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 359px) {
+  .product-card, .dentora-home .product-card { gap: 6px 8px; padding: 8px; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); }
+  .product-card .card-save-actions { gap: 4px; }
+  .home-feature .hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .hero-promo { gap: 8px; padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-slider-rail { scroll-behavior: auto; }
+  .brand-slider-rail a { transition: none; }
+}

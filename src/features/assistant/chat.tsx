@@ -53,27 +53,35 @@ export function AssistantChat({
       ? [{ query: initialQuery, result: answerQuery(initialQuery) }]
       : [],
   );
+  const shouldScroll = useRef(false);
   useEffect(() => {
-    if (embedded || initialQuery) return;
     const id = requestAnimationFrame(() => {
       try {
-        const saved = JSON.parse(
-          sessionStorage.getItem('dentora-chat') ?? '[]',
-        ) as Turn[];
-        if (Array.isArray(saved)) setTurns(saved.slice(-20));
+        const saved = JSON.parse(sessionStorage.getItem('dentora-chat') ?? '[]') as Turn[];
+        const history = Array.isArray(saved) ? saved.slice(-20) : [];
+        const next = initialQuery
+          ? [...history, { query: initialQuery, result: answerQuery(initialQuery, history.at(-1)?.result.context) }].slice(-20)
+          : history;
+        shouldScroll.current = true;
+        setTurns(next);
+        if (initialQuery) {
+          sessionStorage.setItem('dentora-chat', JSON.stringify(next));
+          // The entry message has been consumed; refresh must not send it again.
+          window.history.replaceState(null, '', '/assistant');
+        }
       } catch {}
     });
     return () => cancelAnimationFrame(id);
-  }, [embedded, initialQuery]);
+  }, [initialQuery]);
   const [draft, setDraft] = useState('');
   const [selection, setSelection] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
+  const [pendingQuery, setPendingQuery] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const newest = useRef<HTMLDivElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const shouldScroll = useRef(false);
   const context: Context = turns.at(-1)?.result.context ?? {};
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
@@ -85,7 +93,9 @@ export function AssistantChat({
   }, [turns, pending]);
   function append(query: string, result: Result) {
     if (pending) return;
+    shouldScroll.current = true;
     setPending(true);
+    setPendingQuery(query);
     setAnnouncement('در حال بررسی کاتالوگ نمونه');
     setDraft('');
     // Brief UI transition; the result itself is computed locally and deterministically.
@@ -96,14 +106,14 @@ export function AssistantChat({
           const next = [...t.slice(-19), { query, result }];
           return next;
         });
-        if (!embedded)
-          try {
+        try {
             sessionStorage.setItem(
               'dentora-chat',
               JSON.stringify([...turns.slice(-19), { query, result }]),
             );
           } catch {}
         setPending(false);
+        setPendingQuery('');
         setAnnouncement(result.text);
       },
       matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250,
@@ -129,13 +139,13 @@ export function AssistantChat({
   function reset() {
     clearTimeout(timer.current);
     setTurns([]);
-    if (!embedded)
-      try {
+    try {
         sessionStorage.removeItem('dentora-chat');
       } catch {}
     setSelection([]);
     setDraft('');
     setPending(false);
+    setPendingQuery('');
     setAnnouncement('گفت‌وگوی جدید آغاز شد.');
     inputRef.current?.focus();
   }
@@ -160,7 +170,7 @@ export function AssistantChat({
           role="log"
           aria-label="پیام‌های گفتگو"
         >
-          {!turns.length && (
+          {!turns.length && !pending && (
             <div className="smart-welcome">
               <div className="smart-icon large">
                 <PiSparkle size={32} />
@@ -258,10 +268,9 @@ export function AssistantChat({
             </div>
           ))}
           {pending && (
-            <div className="smart-loading" aria-hidden="true">
-              <i />
-              <i />
-              <i /> در حال بررسی کاتالوگ…
+            <div className="smart-pending">
+              <div className="smart-user"><span>{pendingQuery}</span><PiUser size={23} aria-hidden="true" /></div>
+              <div className="smart-loading" aria-hidden="true"><i /><i /><i /> در حال بررسی…</div>
             </div>
           )}
         </div>
@@ -304,6 +313,7 @@ export function AssistantChat({
               onChange={(e) => setDraft(e.target.value)}
               placeholder="مثلاً ابزار معاینه تا ۱ میلیون تومان…"
               autoComplete="off"
+              enterKeyHint="send"
             />
             <button
               type="submit"

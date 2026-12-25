@@ -87,6 +87,7 @@ export function StoreHero() {
           <Image
             src="/images/showroom-plum.webp"
             alt="یونیت دندان‌پزشکی در استودیو"
+            loading="eager"
             fill
             sizes="(max-width:767px) 100vw, 54vw"
             className="object-cover"
@@ -101,13 +102,13 @@ export function StoreHero() {
           <p className="promo-price">{formatToman(offer.price)}</p>
           <Link className="hero-secondary" href={`/products/${offer.id}`}>مشاهده محصول <PiArrowLeft /></Link>
         </div>
-        <ProductImage index={offer.image} alt={offer.name} eager />
+        <ProductImage index={offer.image} alt={offer.name} eager sizes="(max-width: 767px) 34vw, 18vw" />
       </article>
       <article className="hero-promo hero-promo-clinic">
         <div><h2>تجهیز کامل مطب</h2><p>انتخاب تجهیزات تخصصی</p>
           <Link className="hero-secondary" href="/shop?category=equipment">مشاهده تجهیزات <PiArrowLeft /></Link>
         </div>
-        <ProductImage index={0} alt="یونیت دندان‌پزشکی" eager />
+        <ProductImage index={0} alt="یونیت دندان‌پزشکی" eager sizes="(max-width: 767px) 34vw, 18vw" />
       </article>
     </aside>
     </div>

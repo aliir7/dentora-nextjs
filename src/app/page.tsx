@@ -15,6 +15,8 @@ import { ArticleCard } from '@/features/editorial/article-card';
 import { articles } from '@/features/editorial/articles';
 import { Stories } from '@/features/storefront/stories';
 import { AssistantChat } from '@/features/assistant/chat';
+import { AssistantPreview } from '@/features/assistant/preview';
+import { BrandSlider } from '@/features/storefront/brand-slider';
 import { ProductImage } from '@/features/storefront/product-image';
 import { ProductCard } from '@/features/storefront/product-card';
 import { brands, categories, products } from '@/features/storefront/data';
@@ -105,7 +107,7 @@ export default function Home() {
               <h2>
                 با دنتورا
                 <br />
-                هوشمندانه انتخاب کنید.
+                {' '}هوشمندانه انتخاب کنید.
               </h2>
               <p>
                 نیاز و بودجه‌تان را بگویید. دستیار خرید، کاتالوگ را بررسی و
@@ -116,6 +118,7 @@ export default function Home() {
               </Link>
             </div>
             <AssistantChat initialQuery="" embedded />
+            <AssistantPreview />
           </Reveal>
           <Reveal className="store-section">
             <Heading
@@ -132,17 +135,7 @@ export default function Home() {
           <Showroom />
           <Reveal className="store-section" id="brands">
             <Heading title="برندهای منتخب" />
-            <div className="brand-row">
-              {brands.map((b) => (
-                <Link
-                  key={b}
-                  href={`/shop?brand=${encodeURIComponent(b)}`}
-                  dir="ltr"
-                >
-                  {b}
-                </Link>
-              ))}
-            </div>
+            <BrandSlider brands={brands} />
           </Reveal>
           <Reveal className="store-section" id="guide">
             <Heading
