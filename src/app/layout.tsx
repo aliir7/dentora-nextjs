@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Toaster } from 'sonner';
 import './globals.css';
 import './refinement.css';
+import './mobile-polish.css';
 
 const dastkhat = localFont({
   src: './fonts/Dastkhat-Variable.woff2',
@@ -12,6 +13,8 @@ const dastkhat = localFont({
   variable: '--font-dastkhat',
   adjustFontFallback: false,
 });
+
+export const viewport: Viewport = { viewportFit: 'cover', interactiveWidget: 'resizes-content' };
 
 export const metadata: Metadata = {
   title: { default: 'دنتورا | تجهیزات دندان‌پزشکی', template: '%s | دنتورا' },

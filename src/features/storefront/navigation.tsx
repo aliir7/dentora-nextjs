@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, type ComponentProps } from 'react';
-import { PiCaretDown, PiSparkle, PiSquaresFour } from 'react-icons/pi';
+import { useEffect, useRef, useSyncExternalStore, type ComponentProps } from 'react';
+import { PiCaretDown, PiSparkle, PiSquaresFour, PiUserCircle } from 'react-icons/pi';
+import { ACCOUNT_KEY, ACCOUNT_EVENT } from '@/features/account/session';
 import { categories } from './data';
 
 export function NavLink({ href, ...props }: ComponentProps<typeof Link> & { href: string }) {
@@ -61,4 +62,23 @@ export function FloatingAssistant() {
       <PiSparkle size={25} /><span>دستیار خرید</span>
     </Link>
   );
+}
+
+function subscribeAccount(callback: () => void) {
+  window.addEventListener(ACCOUNT_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(ACCOUNT_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+function accountSnapshot() {
+  try { return Boolean(sessionStorage.getItem(ACCOUNT_KEY)); } catch { return false; }
+}
+export function MobileAccountLink() {
+  const loggedIn = useSyncExternalStore(subscribeAccount, accountSnapshot, () => false);
+  return <NavLink href={loggedIn ? '/profile' : '/login'} aria-label={loggedIn ? 'حساب من' : 'ورود و ثبت‌نام'}>
+    <PiUserCircle size={24} aria-hidden="true" />
+    {loggedIn ? 'حساب من' : 'ورود'}
+  </NavLink>;
 }

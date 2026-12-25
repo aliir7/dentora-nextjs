@@ -17,7 +17,7 @@ import {
 import { normalizePersian } from '@/lib/format';
 import { toast } from 'sonner';
 import { useCommerce, useMounted } from '@/features/commerce/store';
-const KEY = 'dentora-demo-account';
+import { ACCOUNT_KEY as KEY, ACCOUNT_EVENT } from './session';
 export function LoginForm() {
   const [phone, setPhone] = useState(''),
     [otp, setOtp] = useState(''),
@@ -76,6 +76,7 @@ export function LoginForm() {
             } else if (otp === '123456') {
               try {
                 sessionStorage.setItem(KEY, phone);
+                window.dispatchEvent(new Event(ACCOUNT_EVENT));
               } catch {
                 setError('ذخیره حساب در مرورگر امکان‌پذیر نیست.');
                 return;
@@ -187,7 +188,7 @@ export function Profile() {
         {links.map(({href,Icon,name}) => <Link key={href} href={href}><Icon /> {name}</Link>)}
         <a href="#account-info"><PiPhone /> اطلاعات حساب</a>
         <button type="button" className="profile-logout" onClick={() => {
-          try { sessionStorage.removeItem(KEY); } catch {}
+          try { sessionStorage.removeItem(KEY); window.dispatchEvent(new Event(ACCOUNT_EVENT)); } catch {}
           setPhone(null); router.push('/login');
         }}><PiSignOut /> خروج</button>
       </aside>

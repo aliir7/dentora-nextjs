@@ -26,6 +26,7 @@ export function ProductCard({
             index={p.image}
             alt={p.name}
             className="rounded-[20px]"
+            sizes="(max-width: 767px) 34vw, (max-width: 1100px) 26vw, 20vw"
           />
           {p.oldPrice && (
             <span className="discount-tag">
